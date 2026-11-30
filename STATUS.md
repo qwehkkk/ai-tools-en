@@ -13,8 +13,8 @@
 | 地址 | https://getoolkit.com |
 | 部署 | GitHub `qwehkkk/ai-tools-en` → Cloudflare Pages（推送即部署，约 10 秒） |
 | 工具数 | **17** + **3 篇长文指南**（`/guides/`，2026-11-09 上线） |
-| sitemap URL | **26 条**（17 工具 + 3 指南 + 首页 + about/privacy/contact + agent-skills + sitemap 页） |
-| 全站体检 | 27 页、0 死链、0 元数据问题（`python tests/audit.py`），26 条 sitemap URL 全量 200 |
+| sitemap URL | **27 条**（17 工具 + 3 指南 + 首页 + about/privacy/contact + agent-skills + sitemap 页 + `/assistant`，2026-11-24 加） |
+| 全站体检 | 28 页、0 死链、0 元数据问题（`python tests/audit.py`），27 条 sitemap URL 全量 200 |
 | ads.txt | `google.com, pub-4065367396215160, DIRECT, f08c47fec0942fa0` |
 | IndexNow | 26 条已推送（2026-11-09），key `ef8e4253e417291bba6c439eea3947d1` |
 | www | **301 → 主域**（Cloudflare Redirect Rule，Dynamic 表达式保留路径与查询串，2026-11-09） |
@@ -32,6 +32,14 @@
 > `2026-10-22-20-13-32/ai-tools-en` 是独立历史（21 提交），远程没有它的任何提交，**在那边做的一切都推不上去**。
 > 判断哪份是真的：`git -C <dir> log -1 --format=%h` 必须等于 `git ls-remote origin main` 的短 SHA。
 > 2026-11-09 的周更就是做错在这份副本里，导致线上停在 11-02 整整一周。
+
+**2026-11-30：第 7 次周更 —— 当天两跑（并行运行首跑 + 本跑补收 1 条），共 26 条 5 类**
+- **当天两跑说明**：本日同一自动化被触发两次，首跑 12:51 提交 `c395418`（星数全量刷新 + 收录 `kajisho5/ffmpeg-skill` 12.7K → 25 条）并已推送；本跑独立走完 GitHub API 核实（与首跑逐条一致，零差异）、补收 1 条、验证、IndexNow 与本记录
+- 数据：**26 条 5 类**（+2 新增：`kajisho5/ffmpeg-skill` 12.7K —— 连续两周在榜、主题明确；`obsidianmd/obsidian-skills` 55.1K —— Obsidian 官方 agent skills，本周 trending 在榜、主题明确，放分类 3；0 删除）
+- Movers TOP3（since Nov 23）：`HKUDS/CLI-Anything` +5.5K（68.3K）/ `cathrynlavery/diagram-design` +5.3K（75.6K）/ `mattpocock/skills` +5.2K（335.7K）
+- 分类决策：设计/视觉类本周仅 `meta/astryx`（设计系统，非 agent skill）1 条沾边 → 不新建 `Design & Output Quality`，维持 5 类；`claude-seo`（33.4K）本周未在榜，"连续两周"不成立 → 仍不收录
+- 本周 trending 复核：周榜 15 仓库；`n8n-io/nod`（个人 agent 产品）、`alibaba/open-code-review`（评审工具）、`ag-ui-protocol/ag-ui`（协议）、`backnotprop/plannotator`、`ChromeDevTools/chrome-devtools-mcp`（工具非技能目录）、`tradermonty/claude-trading-skills`（主题偏离）跳过；`anthropics/skills` 本周掉出周榜（verdict 已更新为"过 200K、第六周"）
+- 测试与验证：27 套件全过（28 页 / sitemap 27 条 / 死链 0）；线上 `Last updated 2026-11-30`、obsidian-skills 与 Movers 数字到位、sitemap lastmod 同步；IndexNow 27 条 200；提交 `51b4c81` 已推送并核对远程 SHA
 
 **2026-11-23：第 6 次周更 —— 新增 3 条（Google 双仓 + 研究 skill）**
 - 数据：**24 条 5 类**（+3 新增：`google-labs-code/stitch-skills` 11.9K、`GoogleChrome/modern-web-guidance-src` 10.2K —— 均为 Google 官方且连续在榜；`mvanhorn/last30days-skill` 72.8K —— 本周 trending 主题匹配仓中涨势最猛，周 +4.7K；0 删除），24 条星数逐个核实（GitHub API 未认证限额耗尽，改抓 repo 页 `stargazerCount`，与数据零差异）
