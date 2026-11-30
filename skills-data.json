@@ -184,6 +184,17 @@
       "desc": "Give your agent structured understanding of large codebases and domains.",
       "entries": [
         {
+          "repo": "obsidianmd/obsidian-skills",
+          "stars": "55.1K",
+          "desc": "Obsidian&rsquo;s official Agent Skills &mdash; teaches coding agents to work with Obsidian vaults and open formats like Markdown.",
+          "verdict": "First week on trending at 55.1K stars. Official vendor skills for the most popular local-first note tool &mdash; more proof that mainstream apps want agents speaking their format.",
+          "tags": [
+            "Obsidian",
+            "Official",
+            "Markdown"
+          ]
+        },
+        {
           "repo": "jakubkrehel/skills",
           "stars": "13.1K",
           "desc": "A collection of agent skills focused on building great interfaces &mdash; UI craft, layout and interaction quality.",
