@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unclaimed to Verified Publisher: MCP Guide | GetToolkit</title>
+  <meta name="description" content="A field report: how a small open-source MCP server went from an unclaimed Grade C listing to Verified Publisher and live monitoring — with the exact traps we hit.">
+  <link rel="canonical" href="https://getoolkit.com/guides/from-unclaimed-to-verified-publisher">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="GetToolkit">
+  <meta property="og:title" content="Unclaimed to Verified Publisher: MCP Guide | GetToolkit">
+  <meta property="og:description" content="A field report: how a small open-source MCP server went from an unclaimed Grade C listing to Verified Publisher and live monitoring — with the exact traps we hit.">
+  <meta property="og:url" content="https://getoolkit.com/guides/from-unclaimed-to-verified-publisher">
+  <meta property="og:image" content="https://getoolkit.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://getoolkit.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getoolkit.com/#guides" },
+      { "@type": "ListItem", "position": 3, "name": "From Unclaimed to Verified Publisher", "item": "https://getoolkit.com/guides/from-unclaimed-to-verified-publisher" }
+    ]
+  }
+  </script>
+  <!-- ARTICLE-LD:START -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "From Unclaimed to Verified Publisher: Hardening an Open-Source MCP Server | GetToolkit",
+    "description": "A field report: how a small open-source MCP server went from an unclaimed Grade C listing to Verified Publisher and live monitoring — with the exact traps we hit.",
+    "author": {
+      "@type": "Organization",
+      "name": "getoolkit",
+      "url": "https://getoolkit.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "getoolkit",
+      "url": "https://getoolkit.com"
+    },
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "mainEntityOfPage": "https://getoolkit.com/guides/from-unclaimed-to-verified-publisher"
+  }
+  </script>
+  <!-- ARTICLE-LD:END -->
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">GetToolkit</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41-1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tool-header">
+    <h1>From Unclaimed to Verified Publisher: Hardening an Open-Source MCP Server</h1>
+    <p>We shipped a small Model Context Protocol server one afternoon. A trust-indexing service picked it up, scored it Grade C, and left it unclaimed. Within a day it was Grade B, Verified Publisher, and monitored on every push. This is the exact sequence — and the two traps that cost us time.</p>
+  </div>
+
+  <div class="prose">
+    <h2>Why write this down</h2>
+    <p>Most "get listed" posts stop at "submit your repo." The part nobody documents is what happens <em>after</em> submission: security advisories on dependencies you never chose, audit findings about metadata you thought was optional, claim flows that quietly rotate your credentials, and badges that look valid but prove nothing.</p>
+    <p>Everything below actually happened to a five-tool developer server. Commit hashes, endpoints, dates and status strings are the real ones — this is a field report, not a template.</p>
+
+    <h2>The starting point: auto-listed, Grade C, unclaimed</h2>
+    <p>We never asked to be indexed. The service discovered the repository from GitHub and assigned it <strong>Grade C — Emerging</strong>. Two reasons were printed on the listing:</p>
+    <ul>
+      <li><strong>No publisher claimed it.</strong> Anyone could have claimed it first.</li>
+      <li><strong>A high-severity advisory in a dependency.</strong> The server used <code>zod@3.25.76</code>, affected by GHSA-mrhx-c7xc-m3w5 (memory exhaustion).</li>
+    </ul>
+    <p>That combination is worth understanding: an unclaimed listing is not neutral. It is an open slot, and the visible security finding is the first thing a prospective user sees.</p>
+
+    <h2>Step 1 — Clear the advisory before you claim</h2>
+    <p>Do this first. The claim reviewer scores the commit that is live at the time, so fixing security after claiming just adds a round trip.</p>
+    <p>We upgraded to <code>zod@4.6.7</code>. The core schema API — <code>string</code>, <code>number</code>, <code>boolean</code>, <code>enum</code>, <code>union</code>, <code>array</code> and <code>.describe()</code> — is source-compatible across v3 to v4, so this was a manifest change with <strong>zero code edits</strong>. All 18 real stdio handshake tests passed, and <code>npm audit</code> went clean (commit <code>f9ec947</code>).</p>
+
+    <h2>Step 2 — Declare all four tool annotations</h2>
+    <p>The audit came back with a finding: <strong>5/5 tools missing hints</strong>. MCP tool annotations are four booleans that tell a client what a tool is allowed to do before it calls it:</p>
+    <table>
+      <thead>
+        <tr><th>Annotation</th><th>Means</th><th>What we declared</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>readOnlyHint</code></td><td>The tool does not mutate state</td><td><code>true</code> on all five</td></tr>
+        <tr><td><code>destructiveHint</code></td><td>The tool may destroy data</td><td><code>false</code> on all five</td></tr>
+        <tr><td><code>idempotentHint</code></td><td>Repeating the call changes nothing</td><td><code>true</code> on four; <code>false</code> on the random-identifier generator, which returns a fresh value each call</td></tr>
+        <tr><td><code>openWorldHint</code></td><td>The tool reaches external systems</td><td><code>false</code> — the server does zero network I/O at runtime</td></tr>
+      </tbody>
+    </table>
+    <p>We verified the hints at the protocol layer with <code>tools/list</code>, not just by reading the source, and shipped it as commit <code>9fa5f06</code>. On the next rescan the entire "quality suggestions" block disappeared from the listing. Declaring all four is strictly better than declaring only <code>readOnlyHint</code> — the others are exactly what an auditor checks next.</p>
+
+    <h2>Step 3 — Claim the listing, then confirm the email</h2>
+    <p>Claiming is a POST with the repository slug and an email address, followed by a confirmation link. Two traps live here:</p>
+    <ul>
+      <li><strong>Re-submitting a claim rotates the token.</strong> We re-posted to chase a confirmation email that seemed missing — and silently invalidated the badge token we had just copied into the README.</li>
+      <li><strong>The confirmation email is easy to miss.</strong> Ours arrived a day later; clicking the link returned a stale-link error because a newer claim had superseded it. The fix was to work from the newest claim, not the newest email.</li>
+    </ul>
+    <p>If you claim once and wait, both problems disappear. If you have to re-claim, assume every credential you copied before that moment is now dead.</p>
+
+    <h2>Step 4 — The badge trap: a 200 response proves nothing</h2>
+    <p>This is the one that cost us the most time. The service gives you a badge image URL containing a verification token. We fetched it with token A, token B, and with no token at all — <strong>all three returned an identical SVG</strong>. The image endpoint does not validate the token. "Badge URL returns 200" is therefore a false positive, and we had briefly treated it as proof.</p>
+    <p>The real check is a server-side validator. Posting the slug to <code>/api/mcp/verify-badge</code> returned <code>token_invalid</code> — that is how we discovered the rotation from Step 3. The authoritative token came from <code>/api/mcp/verify-badge/token</code> with the slug and the claim email. We wrote that exact string into the README (commit <code>a2a8005</code>) and the listing picked it up on the next read.</p>
+    <p><strong>Rule of thumb:</strong> for any verification token, find the endpoint that actually validates it. An image that renders is not evidence.</p>
+
+    <h2>Step 5 — Turn on monitoring</h2>
+    <p>Without a connected GitHub App, the indexer re-reads on its own schedule — in our case, roughly the next day. Connecting a read-only GitHub App changed the listing to <strong>Live Monitored</strong>: every push triggers a rescan within about an hour. The permissions requested were repository metadata, code, advisory alerts and email for claim matching — no write access.</p>
+    <p>We also added the listing to a watchlist, which sends an email if ownership changes or a high-severity CVE appears. The search box failed to find our repo, but pasting the full listing URL worked.</p>
+
+    <h2>The verification checklist</h2>
+    <p>This is the sequence we would run again, in order:</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Action</th><th>Evidence it worked</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Clear dependency advisories (<code>npm audit</code>)</td><td>Advisory count zero; tests still pass</td></tr>
+        <tr><td>2</td><td>Declare all four MCP tool annotations</td><td><code>tools/list</code> shows all four hints; audit suggestion block disappears</td></tr>
+        <tr><td>3</td><td>Claim once, then click the confirmation link</td><td>Listing shows a confirmed address</td></tr>
+        <tr><td>4</td><td>Fetch the token from the validator endpoint, not the badge</td><td>Validator returns <code>ok</code> after the README edit</td></tr>
+        <tr><td>5</td><td>Connect a read-only GitHub App</td><td>Listing flips to Live Monitored; next push is re-read</td></tr>
+        <tr><td>6</td><td>Add the listing to a watchlist</td><td>Watched servers count increments</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The result, in the service's own words</h2>
+    <p>The grade moved from <strong>C to B</strong>. The publisher line changed to "The publisher has proven control of what we score" — that is the Verified Publisher signal. And the read record now names the exact commit: "What we read: 2 code files at commit <code>a2a8005</code>."</p>
+    <p>None of this required paying for a badge, a PR retainer, or a listing service. It required fixing real problems and then proving control of the source — which is, not coincidentally, the same thing that makes an open-source project worth citing in the first place.</p>
+
+    <h2>The 30-second summary</h2>
+    <ul>
+      <li>Fix advisories <em>before</em> claiming; the reviewer scores the live commit.</li>
+      <li>Declare all four annotations and check them over <code>tools/list</code>.</li>
+      <li>Claim once. Re-claiming rotates your token and invalidates copied badges.</li>
+      <li>A badge that renders is not proof — use the server-side validator.</li>
+      <li>Connect a read-only GitHub App for live rescanning, and add a watchlist for CVE and ownership alerts.</li>
+    </ul>
+  </div>
+
+  <section class="related">
+    <h2>Explore the tools behind this server</h2>
+    <div class="tool-grid compact">
+      <a href="/tools/hash-calculator" class="tool-card">
+        <h3>Hash Generator</h3>
+        <p>Compute digests of any text, side by side, entirely in your browser — the underlying idea behind one of the server's tools.</p>
+      </a>
+      <a href="/tools/timestamp-converter" class="tool-card">
+        <h3>Timestamp Converter</h3>
+        <p>Convert seconds and milliseconds without guessing the unit — a second tool from the same five-tool server.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+      <!-- TRUST-BYLINE:START -->
+  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-02">2026-12-02</time></p>
+  <!-- TRUST-BYLINE:END -->
+  <nav class="footer-nav">
+    <a href="/about">About</a>
+    <a href="/assistant">AI Assistant</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/contact">Contact</a>
+    <a href="/sitemap">Sitemap</a>
+  </nav>
+  <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
+</footer>
+
+</body>
+</html>

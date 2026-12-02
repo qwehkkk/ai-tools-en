@@ -205,7 +205,13 @@ for (const dir of dirs) {
       wa.obj.dateModified = date;
       if (!wa.obj.datePublished) wa.obj.datePublished = date;
       const pretty = JSON.stringify(wa.obj, null, 2).split('\n').map(l => '  ' + l).join('\n');
-      const newBlock = wa.block.replace(/[\s\S]*<\/script>/, pretty + '\n  </script>');
+      // Keep the opening <script> tag. The old `/[\s\S]*<\/script>/` replace ate
+      // it, leaving a bare JSON object + orphan </script> on every page (bug
+      // fixed 2026-12-02). Function-form replace so "$" in content is literal.
+      const newBlock = wa.block.replace(
+        /<script type="application\/ld\+json">[\s\S]*<\/script>/,
+        () => '<script type="application/ld+json">\n' + pretty + '\n  </script>'
+      );
       html = replaceBlock(html, wa.block, newBlock);
       changed.ld++;
     }
@@ -239,7 +245,11 @@ for (const dir of dirs) {
       const art = findLd(html, 'Article');
       art.obj.dateModified = date;
       const pretty = JSON.stringify(art.obj, null, 2).split('\n').map(l => '  ' + l).join('\n');
-      const newBlock = art.block.replace(/[\s\S]*<\/script>/, pretty + '\n  </script>');
+      // Keep the opening <script> tag (see WebApplication fix above).
+      const newBlock = art.block.replace(
+        /<script type="application\/ld\+json">[\s\S]*<\/script>/,
+        () => '<script type="application/ld+json">\n' + pretty + '\n  </script>'
+      );
       html = replaceBlock(html, art.block, newBlock);
     }
 
