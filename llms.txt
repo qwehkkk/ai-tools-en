@@ -31,3 +31,10 @@
 - [Contact](https://getoolkit.com/contact) — Report a bug, request a tool, or ask a question about GetToolkit. One email address, no contact forms, no support tickets.
 - [Privacy Policy](https://getoolkit.com/privacy) — How GetToolkit handles data: everything you type or upload stays in your browser. What little is collected, and how to opt out of advertising cookies.
 - [Sitemap](https://getoolkit.com/sitemap): Complete list of all pages.
+
+
+## Guides
+
+- [Base64 vs URL Encoding vs HTML Entities](https://getoolkit.com/guides/base64-vs-url-encoding): how to pick between the three encoders, with worked examples and common mistakes.
+- [How to Read Cron Expressions in Five Minutes](https://getoolkit.com/guides/how-to-read-cron-expressions): 5/6/7-field syntax, Vixie OR semantics, and next-run times.
+- [MD5, SHA-1 or SHA-256? Choosing a Hash Algorithm](https://getoolkit.com/guides/choosing-a-hash-algorithm): what each hash is for, and when not to use it.

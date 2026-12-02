@@ -242,3 +242,14 @@ sitemap 已提交时通常不必手动加，但新站点前期手动点几次更
 - [ ] AI Email Rewriter
 - [ ] AI Summarizer
 - [ ] AI Caption Generator
+
+
+## Links
+
+- **Website:** https://getoolkit.com
+- **Guides:**
+  - [Base64 vs URL Encoding vs HTML Entities](https://getoolkit.com/guides/base64-vs-url-encoding)
+  - [How to Read Cron Expressions in Five Minutes](https://getoolkit.com/guides/how-to-read-cron-expressions)
+  - [MD5, SHA-1 or SHA-256? Choosing a Hash Algorithm](https://getoolkit.com/guides/choosing-a-hash-algorithm)
+- [Agent Skills directory](https://getoolkit.com/agent-skills)
+- [Human-readable sitemap](https://getoolkit.com/sitemap)
