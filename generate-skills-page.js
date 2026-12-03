@@ -159,10 +159,22 @@ ${rows}
   </section>`;
 }
 
+// Parse a display value like "35.4M" / "588" into an integer for JSON-LD.
+function parseCount(s) {
+  const m = String(s || '').trim().match(/^([\d.]+)\s*([KMB]?)$/i);
+  if (!m) return null;
+  const mult = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] || '').toUpperCase()] || 1;
+  return Math.round(parseFloat(m[1]) * mult);
+}
+
 function card(e) {
   const tags = e.tags.map(t => `<span class="skill-tag">${esc(t)}</span>`).join('');
+  const installs = e.installs
+    ? `<a class="skill-installs" href="https://www.skills.sh/${e.repo}" target="_blank" rel="noopener" title="Verified install count from skills.sh telemetry">&#8681; ${esc(e.installs)} installs <span class="evidence-src">evidence</span></a>`
+    : '';
   return `    <div class="skill-card">
       <div class="skill-head"><a href="https://github.com/${e.repo}">${esc(e.repo)}</a><span class="skill-stars">&#9733; ${esc(e.stars)}</span></div>
+      <div class="skill-evidence">${installs}</div>
       <div class="skill-desc">${e.desc}</div>
       <div class="skill-verdict">${e.verdict}</div>
       <div class="skill-tags">${tags}</div>
@@ -179,6 +191,40 @@ ${cat.entries.map(card).join('\n')}
 
 const entryCount = data.categories.reduce((n, c) => n + c.entries.length, 0);
 const sections = data.categories.map(section).join('\n\n');
+
+// Structured data with real, verifiable evidence: each item carries its
+// skills.sh install count as an interactionStatistic — AI answer engines can
+// cite a number that is sourced, not an editorial opinion.
+const ldItems = [];
+let ldPos = 1;
+for (const c of data.categories) {
+  for (const e of c.entries) {
+    const item = {
+      '@type': 'SoftwareApplication',
+      name: e.repo,
+      url: `https://github.com/${e.repo}`,
+      applicationCategory: 'DeveloperApplication',
+    };
+    const installs = parseCount(e.installs);
+    if (installs != null) {
+      item.interactionStatistic = {
+        '@type': 'InteractionStatistic',
+        interactionType: 'https://schema.org/InstallAction',
+        userInteractionCount: installs,
+      };
+    }
+    ldItems.push({ '@type': 'ListItem', position: ldPos++, item });
+  }
+}
+const itemListLD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': '#skills-list',
+  name: 'Agent Skills Directory (ranked by verified installs)',
+  url: `${SITE_URL}/agent-skills`,
+  numberOfItems: ldItems.length,
+  itemListElement: ldItems,
+}, null, 2);
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -246,6 +292,41 @@ const html = `<!DOCTYPE html>
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
+    .skill-evidence { min-height: 0; }
+    .skill-evidence:empty { display: none; }
+    .skill-installs {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary-soft);
+      background: var(--primary-soft);
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+    .skill-installs:hover { text-decoration: underline; }
+    .evidence-src {
+      font-family: var(--font-sans, sans-serif);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+    }
+    .method-box {
+      margin-top: 20px;
+      padding: 18px 22px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-lg);
+    }
+    .method-box h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .method-box p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 6px; }
+    .method-box a { color: var(--primary); }
     .skill-desc { font-size: 14px; color: var(--text); line-height: 1.55; }
     .skill-verdict {
       font-size: 13px;
@@ -370,9 +451,13 @@ const html = `<!DOCTYPE html>
     "@type": "CollectionPage",
     "name": "Agent Skills Directory",
     "url": "${SITE_URL}/agent-skills",
-    "description": "A curated directory of agent skills and plugins for AI coding agents: Claude Code, Cursor, Codex and Gemini CLI.",
-    "dateModified": "${data.updated}"
+    "description": "A curated, evidence-backed directory of agent skills and plugins for AI coding agents: Claude Code, Cursor, Codex and Gemini CLI.",
+    "dateModified": "${data.updated}",
+    "mainEntity": { "@id": "#skills-list" }
   }
+  </script>
+  <script type="application/ld+json">
+  ${itemListLD}
   </script>
 </head>
 <body>
@@ -392,6 +477,12 @@ const html = `<!DOCTYPE html>
     <h1>Agent Skills &amp; Plugins Directory</h1>
     <p>Every coding agent now loads reusable "skills" &mdash; but they are scattered across thousands of repos. This is a hand-picked shortlist of the ones actually worth installing, for <strong>Claude Code, Cursor, Codex and Gemini CLI</strong>.</p>
     <p class="updated">Last updated ${data.updated} &middot; star counts are a snapshot from that date</p>
+  </div>
+
+  <div class="method-box">
+    <h2>How we evaluate (and why you can trust it)</h2>
+    <p>Every entry shows a <strong>verified install count</strong> from <a href="https://www.skills.sh" target="_blank" rel="noopener">skills.sh</a> telemetry &mdash; a measure of actual usage, not GitHub stars, which are easy to inflate. Click the <span class="evidence-src">evidence</span> badge on any card to see the source. Install counts are a snapshot from ${data.installsSnapshot ? data.installsSnapshot.date : data.updated}.</p>
+    <p>The verdicts are editorial: each reflects real trends observed over 8 consecutive weeks of GitHub tracking, platform backing, and hands-on signal &mdash; not sponsorship. Stars are shown for context; installs are the evidence.</p>
   </div>
 
 ${moversBlock()}

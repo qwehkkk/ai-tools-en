@@ -15,7 +15,8 @@
             "Claude",
             "Official",
             "Source of truth"
-          ]
+          ],
+          "installs": "4.1M"
         },
         {
           "repo": "anthropics/claude-plugins-official",
@@ -25,7 +26,8 @@
           "tags": [
             "Claude Code",
             "Official"
-          ]
+          ],
+          "installs": "214.0K"
         },
         {
           "repo": "anthropics/knowledge-work-plugins",
@@ -35,7 +37,8 @@
           "tags": [
             "Claude",
             "Official"
-          ]
+          ],
+          "installs": "660.6K"
         },
         {
           "repo": "cursor/plugins",
@@ -45,7 +48,8 @@
           "tags": [
             "Cursor",
             "Official"
-          ]
+          ],
+          "installs": "477.3K"
         },
         {
           "repo": "google/elephant-goldfish-model",
@@ -56,7 +60,8 @@
             "Google",
             "Official",
             "Plugin"
-          ]
+          ],
+          "installs": "6.9K"
         },
         {
           "repo": "android/skills",
@@ -66,7 +71,8 @@
           "tags": [
             "Android",
             "Official"
-          ]
+          ],
+          "installs": "74.5K"
         },
         {
           "repo": "google-labs-code/stitch-skills",
@@ -77,7 +83,8 @@
             "Google",
             "Official",
             "Skills collection"
-          ]
+          ],
+          "installs": "516.9K"
         },
         {
           "repo": "GoogleChrome/modern-web-guidance-src",
@@ -88,7 +95,8 @@
             "Google Chrome",
             "Official",
             "Frontend"
-          ]
+          ],
+          "installs": "1.1K"
         }
       ]
     },
@@ -104,7 +112,8 @@
           "tags": [
             "Multi-agent",
             "Shell"
-          ]
+          ],
+          "installs": "35.4M"
         },
         {
           "repo": "addyosmani/agent-skills",
@@ -114,7 +123,8 @@
           "tags": [
             "Multi-agent",
             "Workflow"
-          ]
+          ],
+          "installs": "2.1M"
         },
         {
           "repo": "DietrichGebert/ponytail",
@@ -124,7 +134,8 @@
           "tags": [
             "Mindset",
             "Code quality"
-          ]
+          ],
+          "installs": "509.2K"
         },
         {
           "repo": "multica-ai/andrej-karpathy-skills",
@@ -134,7 +145,8 @@
           "tags": [
             "CLAUDE.md",
             "Mindset"
-          ]
+          ],
+          "installs": "50.6K"
         },
         {
           "repo": "cloudflare/security-audit-skill",
@@ -144,7 +156,8 @@
           "tags": [
             "Security",
             "Audit"
-          ]
+          ],
+          "installs": "139.0K"
         },
         {
           "repo": "cathrynlavery/diagram-design",
@@ -154,7 +167,8 @@
           "tags": [
             "Diagrams",
             "Docs"
-          ]
+          ],
+          "installs": "37.9K"
         },
         {
           "repo": "ayghri/i-have-adhd",
@@ -164,7 +178,8 @@
           "tags": [
             "UX",
             "Output"
-          ]
+          ],
+          "installs": "38.0K"
         },
         {
           "repo": "kajisho5/ffmpeg-skill",
@@ -175,7 +190,8 @@
             "Media",
             "FFmpeg",
             "Local"
-          ]
+          ],
+          "installs": "4.4K"
         }
       ]
     },
@@ -192,7 +208,8 @@
             "Obsidian",
             "Official",
             "Markdown"
-          ]
+          ],
+          "installs": "455.6K"
         },
         {
           "repo": "jakubkrehel/skills",
@@ -203,7 +220,8 @@
             "UI",
             "Skills collection",
             "Frontend"
-          ]
+          ],
+          "installs": "476.4K"
         },
         {
           "repo": "mvanhorn/last30days-skill",
@@ -214,7 +232,8 @@
             "Research",
             "Web",
             "Skill"
-          ]
+          ],
+          "installs": "73.4K"
         },
         {
           "repo": "Graphify-Labs/graphify",
@@ -224,7 +243,8 @@
           "tags": [
             "Codebase",
             "Knowledge graph"
-          ]
+          ],
+          "installs": "16.6K"
         },
         {
           "repo": "K-Dense-AI/scientific-agent-skills",
@@ -234,7 +254,8 @@
           "tags": [
             "Science",
             "Vertical"
-          ]
+          ],
+          "installs": "363.6K"
         },
         {
           "repo": "HKUDS/CLI-Anything",
@@ -244,7 +265,8 @@
           "tags": [
             "CLI",
             "Hub"
-          ]
+          ],
+          "installs": "54.4K"
         }
       ]
     },
@@ -260,7 +282,8 @@
           "tags": [
             "Memory",
             "Multi-agent"
-          ]
+          ],
+          "installs": "125.8K"
         },
         {
           "repo": "akitaonrails/ai-memory",
@@ -271,7 +294,8 @@
             "Memory",
             "Handoff",
             "Rust"
-          ]
+          ],
+          "installs": "588"
         },
         {
           "repo": "mksglu/context-mode",
@@ -281,7 +305,8 @@
           "tags": [
             "Context",
             "Cost"
-          ]
+          ],
+          "installs": "16.5K"
         }
       ]
     },
@@ -297,9 +322,15 @@
           "tags": [
             "Guide",
             "Claude Code"
-          ]
+          ],
+          "installs": "285"
         }
       ]
     }
-  ]
+  ],
+  "installsSnapshot": {
+    "source": "skills.sh telemetry",
+    "date": "2026-12-03",
+    "note": "Real install counts from skills.sh per-repo pages. Refresh monthly. Stars are vanity; installs measure actual usage."
+  }
 }
