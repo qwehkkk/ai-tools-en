@@ -4,20 +4,24 @@
  * 幂等：marker 存在即跳过。
  *
  * 两站是独立产品（工具集不同、中文站已有 7 语言 hreflang 体系），
- * 不做跨站 hreflang 互指（会与 toolona 的 en->/en/ 冲突且语义错误）。改用：
+ * 不做跨站 hreflang 互指（会与 toolona 的 en->/en/ 冲突且语义错误）。保留：
  *   1) 补齐英文站缺失的自身 hreflang：en + x-default 指向 canonical
- *   2) WebSite JSON-LD sameAs 指向 toolona.com（实体消歧）
- *   3) 页脚可见互链
+ *   2) 页脚可见互链（一个可见链接已足够表达两站关系）
+ *
+ * 2026-12-03：移除原先注入的跨域 WebSite JSON-LD。它在英文站每个页面声明
+ * "url: toolona.com / inLanguage: zh-Hans"，与页面自身的 GetToolkit WebSite
+ * 冲突（同页两个不同 url 的同类型实体、sameAs 自引用、语言错配），属于实体混淆。
+ * 本脚本现在幂等清理历史残留，不再生成该块。
  */
 const fs = require('fs');
 const path = require('path');
 
-const Q = String.fromCharCode(34);
 const ZH_SITE = 'https://toolona.com/';
 const ZH_LABEL = '中文工具站: toolona.com';
 const MARKER_HREF = '<!-- CROSS-LINK-HREFLANG -->';
-const MARKER_LD = '<!-- CROSS-LINK-LD:START -->';
 const MARKER_FOOT = '<!-- CROSS-LINK-FOOT -->';
+// Legacy block injected 2026-12-02, removed 2026-12-03. Clean up if present.
+const RE_LEGACY_LD = /[ \t]*<!-- CROSS-LINK-LD:START -->[ \t]*\r?\n<script type="application\/ld\+json">[\s\S]*?<\/script>[ \t]*\r?\n?/g;
 
 function walk(dir, out = []) {
   for (const f of fs.readdirSync(dir)) {
@@ -30,7 +34,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-let hrefAdded = 0, ldAdded = 0, footAdded = 0, skipped = 0;
+let hrefAdded = 0, ldRemoved = 0, footAdded = 0, skipped = 0;
 for (const p of walk('.')) {
   let s = fs.readFileSync(p, 'utf8');
   const cm = s.match(/<link rel="canonical" href="([^"]+)"/);
@@ -48,22 +52,11 @@ for (const p of walk('.')) {
     changed = true;
   }
 
-  // 2) structured data sameAs -> Chinese sister site
-  if (!s.includes(MARKER_LD)) {
-    const ld = `${MARKER_LD}
-<script type="application/ld+json">
-{
-  ${Q}@context${Q}: ${Q}https://schema.org${Q},
-  ${Q}@type${Q}: ${Q}WebSite${Q},
-  ${Q}name${Q}: ${Q}在线工具站${Q},
-  ${Q}url${Q}: ${Q}${ZH_SITE}${Q},
-  ${Q}sameAs${Q}: [${Q}${ZH_SITE}${Q}],
-  ${Q}description${Q}: ${Q}Chinese sister site: free online tools${Q},
-  ${Q}inLanguage${Q}: ${Q}zh-Hans${Q}
-}
-</script>`;
-    s = s.replace('</head>', '  ' + ld + '\n</head>');
-    ldAdded++;
+  // 2) remove legacy cross-domain WebSite JSON-LD (see header comment)
+  const before = s;
+  s = s.replace(RE_LEGACY_LD, '');
+  if (s !== before) {
+    ldRemoved++;
     changed = true;
   }
 
@@ -77,4 +70,4 @@ for (const p of walk('.')) {
 
   if (changed) fs.writeFileSync(p, s, 'utf8');
 }
-console.log(`hreflang added: ${hrefAdded} | LD added: ${ldAdded} | footer links: ${footAdded} | skipped(no canonical/head): ${skipped}`);
+console.log(`hreflang added: ${hrefAdded} | legacy LD removed: ${ldRemoved} | footer links: ${footAdded} | skipped(no canonical/head): ${skipped}`);
