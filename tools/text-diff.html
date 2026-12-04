@@ -42,7 +42,7 @@
       "name": "getoolkit",
       "url": "https://getoolkit.com"
     },
-    "dateModified": "2026-10-26",
+    "dateModified": "2026-12-04",
     "datePublished": "2026-10-26"
   }
   </script>
@@ -103,6 +103,30 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. Both texts stay in your browser and the comparison is done in JavaScript. There is no server component, and nothing to upload to. You can disconnect from the network after the page loads and it will still work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the colours in the result mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Green lines are additions that exist only on the right side, red lines are removals that exist only on the left, and a red line paired with a green line is a changed line shown as one unit. The two line-number columns show each side's numbering, so you can jump back to the original files."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compare two files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — open both files, copy each one's contents, and paste them into the left and right panes. The tool compares the text itself, not file metadata, and it normalises CRLF, CR and LF line endings first, so a Windows file and a Unix file compare cleanly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this the same as git diff?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Same family, fewer features. git diff also uses a longest-common-subsequence algorithm (Myers' variant), so the core added/removed/changed output matches. What git adds on top: hunk headers, rename detection, three-way merges and context options. For quickly answering \"what changed between these two versions\", this tool gives the same answer with zero setup."
         }
       }
     ]
@@ -176,7 +200,30 @@
   <div id="diffView" class="diff-view" style="display:none;"></div>
 
   <section class="faq">
-    <h2>About text diff</h2>
+    <h2>At a glance</h2>
+    <ul style="margin:8px 0 0;padding-left:22px;">
+      <li><strong>Line diff</strong> with word-level highlighting inside changed lines.</li>
+      <li><strong>Swap</strong> panes, <strong>load an example</strong>, and <strong>copy the diff</strong> as text in one click.</li>
+      <li>Options to ignore case and leading/trailing whitespace when line endings don't tell the real story.</li>
+      <li>Summary panel: added, removed and changed line counts after every compare.</li>
+      <li>CRLF / CR / LF normalised automatically — Windows vs Unix files compare cleanly.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>When a quick diff saves the day</h2>
+    <ul style="margin:8px 0 0;padding-left:22px;">
+      <li><strong>Before you commit</strong> — paste your edit against the original to see exactly what you changed, including that one space you didn't mean to touch.</li>
+      <li><strong>Config drift</strong> — compare production vs staging config side by side; the paired changed-line view makes a single flipped flag obvious.</li>
+      <li><strong>API responses</strong> — diff yesterday's JSON response against today's to spot which field the backend quietly changed.</li>
+      <li><strong>Document versions</strong> — contract drafts, policy text or translations: see added clauses and deletions without a full document-management setup.</li>
+      <li><strong>Log triage</strong> — diff a good run's log against a failing run's log; the first changed line is usually near the root cause.</li>
+    </ul>
+    <p style="margin:10px 0 0;">Everything happens locally — the comparison runs in JavaScript with no server round-trip, so it is fine for internal configs, credentials you would never paste into a web service, or anything confidential.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
     <div class="faq-item">
       <h3>What kind of diff is this?</h3>
       <p>A line-by-line diff computed with a longest-common-subsequence algorithm, the same approach behind classic <code>diff</code>. Lines that exist on one side only are marked as added or removed; a removed line followed by an added one is treated as a single changed line and paired up, so you see it once instead of twice.</p>
@@ -196,6 +243,18 @@
     <div class="faq-item">
       <h3>Is my text uploaded anywhere?</h3>
       <p>No. Both texts stay in your browser and the comparison is done in JavaScript. There is no server component, and nothing to upload to. You can disconnect from the network after the page loads and it will still work.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What do the colours in the result mean?</h3>
+      <p>Green lines are additions that exist only on the right side, red lines are removals that exist only on the left, and a red line paired with a green line is a changed line shown as one unit. The two line-number columns show each side's numbering, so you can jump back to the original files.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I compare two files?</h3>
+      <p>Yes — open both files, copy each one's contents, and paste them into the left and right panes. The tool compares the text itself, not file metadata, and it normalises CRLF, CR and LF line endings first, so a Windows file and a Unix file compare cleanly.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this the same as git diff?</h3>
+      <p>Same family, fewer features. git diff also uses a longest-common-subsequence algorithm (Myers' variant), so the core added/removed/changed output matches. What git adds on top: hunk headers, rename detection, three-way merges and context options. For quickly answering "what changed between these two versions", this tool gives the same answer with zero setup.</p>
     </div>
   </section>
 <!-- RELATED:START -->
@@ -226,7 +285,7 @@
 
 <footer class="footer">
   <!-- TRUST-BYLINE:START -->
-  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-10-26">2026-10-26</time></p>
+  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-04">2026-12-04</time></p>
   <!-- TRUST-BYLINE:END -->
   <nav class="footer-nav">
     <!-- CROSS-LINK-FOOT --><a href="https://toolona.com/" rel="noopener" target="_blank" hreflang="zh-Hans">中文工具站: toolona.com</a>

@@ -42,7 +42,7 @@
       "name": "getoolkit",
       "url": "https://getoolkit.com"
     },
-    "dateModified": "2026-10-26",
+    "dateModified": "2026-12-04",
     "datePublished": "2026-10-26"
   }
   </script>
@@ -75,10 +75,50 @@
       },
       {
         "@type": "Question",
-        "name": "Is this tool free?",
+        "name": "What is JSON minification?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, completely free. No signup, no limits. All processing happens in your browser."
+          "text": "Minification removes all unnecessary whitespace from JSON, reducing its size for faster transmission. It is the inverse of formatting: the same data, stripped to the fewest bytes. Formatting is for humans, minification is for the wire."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I get an \"Unexpected token\" error?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The parser hit a character that cannot start a JSON value at that position. The most common causes: pasted HTML instead of JSON (Unexpected token '<'), single quotes around strings or keys (JSON only allows double quotes), unquoted property names such as {name: \"x\"}, or trailing commas before a closing brace, which JavaScript object literals allow but the JSON specification does not."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I get \"Unexpected end of JSON input\"?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The JSON text stops before every opened bracket and brace is closed — usually the input was truncated while copying from a terminal, log file or API response. Check the end of your input for a missing } or ]."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does JSON allow trailing commas or single quotes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No to both. The JSON specification (RFC 8259) requires double-quoted strings and property names, and forbids a comma after the last member of an object or array. These constructs are legal in JavaScript object literals, which is why code copied from a .js file often fails to parse as JSON."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a size limit for the JSON I format?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no upload limit because nothing is uploaded — formatting runs locally in your browser. Files of a few megabytes format without problems; for very large files (tens of megabytes or more) a command-line tool such as jq will be faster than any browser textarea."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I minify JSON instead of formatting it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Minify for storage and transport: request bodies sent to APIs, cached config, or data written where every byte counts. Format for anything a human will read: debugging an API response, inspecting a config file, or reviewing data before editing it."
         }
       },
       {
@@ -87,14 +127,6 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. Your JSON is processed entirely in your browser. Nothing is uploaded."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is JSON minification?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Minification removes all unnecessary whitespace from JSON, reducing its size for faster transmission."
         }
       }
     ]
@@ -145,22 +177,79 @@
   <div id="output" class="output" style="margin-top:8px;"></div>
 
   <section class="faq">
-    <h2>About JSON Formatter</h2>
+    <h2>At a glance</h2>
+    <ul style="margin:8px 0 0;padding-left:22px;">
+      <li><strong>Format</strong> — re-indent any JSON with consistent 2-space indentation.</li>
+      <li><strong>Minify</strong> — strip every unnecessary byte for transport and storage.</li>
+      <li><strong>Validate</strong> — parse check with the browser's real JSON parser and the exact error position.</li>
+      <li><strong>Copy</strong> — one-click copy of the formatted or minified result.</li>
+      <li>Runs entirely in your browser — no upload, no signup, no limits.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>Why format JSON at all?</h2>
+    <p>JSON parsers do not care about whitespace — <code>{"a":1,"b":2}</code> and a beautifully indented version are the same data. The formatting is for the human on the other side of the screen: matching braces by eye, spotting which array element is malformed, and reading nested API responses without a syntax highlighter. That is why most developer workflows keep two forms of the same document: <strong>minified</strong> for the wire (API request bodies, cached config, stored blobs) and <strong>formatted</strong> for the desk (debugging a response, reviewing a <code>package.json</code> or <code>tsconfig.json</code>, comparing data before an edit).</p>
+    <p>This tool does both directions and validates in between. Paste anything, hit Format or Minify, and if the input is broken you get the parser's actual error message with its position — not a vague "something is wrong". When the data turns out to be a table you need in a spreadsheet, send it straight to the <a href="json-csv-converter">JSON to CSV converter</a>.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Common JSON errors and how to fix them</h2>
+    <div class="faq-item">
+      <h3>"Unexpected token '&lt;'"</h3>
+      <p>You pasted HTML, not JSON — typically an error page returned by an API instead of the data you expected. Look at what your source actually returned before re-pasting.</p>
+    </div>
+    <div class="faq-item">
+      <h3>"Unexpected token '''"</h3>
+      <p>JSON strings and property names accept only <strong>double quotes</strong>. Single quotes are valid in JavaScript object literals but not in JSON. Swap them, and remember to escape any inner double quotes with a backslash.</p>
+    </div>
+    <div class="faq-item">
+      <h3>"Unexpected token '}'" after a comma</h3>
+      <p>A <strong>trailing comma</strong>: <code>{"a":1,}</code> is legal JavaScript but illegal JSON. Delete the comma before the closing brace or bracket.</p>
+    </div>
+    <div class="faq-item">
+      <h3>"Unexpected end of JSON input"</h3>
+      <p>The text stops mid-structure — an unclosed <code>}</code> or <code>]</code> at the end, usually from an incomplete copy or a truncated log line. Count your brackets; this tool's Validate button will point at where parsing stopped.</p>
+    </div>
+    <div class="faq-item">
+      <h3>"Unexpected token n / property names must be double-quoted"</h3>
+      <p>Unquoted keys like <code>{name: "x"}</code> come from JavaScript source code, not JSON data. Quote every property name.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
     <div class="faq-item">
       <h3>What is JSON formatting?</h3>
       <p>JSON formatting (also called beautifying or pretty-printing) adds proper indentation and line breaks to JSON data, making it easier to read and debug.</p>
     </div>
     <div class="faq-item">
-      <h3>Is this tool free?</h3>
-      <p>Yes, completely free. No signup, no limits. All processing happens in your browser.</p>
+      <h3>What is JSON minification?</h3>
+      <p>Minification removes all unnecessary whitespace from JSON, reducing its size for faster transmission. It is the inverse of formatting: the same data, stripped to the fewest bytes. Formatting is for humans, minification is for the wire.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why do I get an "Unexpected token" error?</h3>
+      <p>The parser hit a character that cannot start a JSON value at that position. The most common causes: pasted HTML instead of JSON (Unexpected token '&lt;'), single quotes around strings or keys (JSON only allows double quotes), unquoted property names such as {name: "x"}, or trailing commas before a closing brace, which JavaScript object literals allow but the JSON specification does not.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why do I get "Unexpected end of JSON input"?</h3>
+      <p>The JSON text stops before every opened bracket and brace is closed — usually the input was truncated while copying from a terminal, log file or API response. Check the end of your input for a missing } or ].</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does JSON allow trailing commas or single quotes?</h3>
+      <p>No to both. The JSON specification (RFC 8259) requires double-quoted strings and property names, and forbids a comma after the last member of an object or array. These constructs are legal in JavaScript object literals, which is why code copied from a .js file often fails to parse as JSON.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is there a size limit for the JSON I format?</h3>
+      <p>There is no upload limit because nothing is uploaded — formatting runs locally in your browser. Files of a few megabytes format without problems; for very large files (tens of megabytes or more) a command-line tool such as jq will be faster than any browser textarea.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When should I minify JSON instead of formatting it?</h3>
+      <p>Minify for storage and transport: request bodies sent to APIs, cached config, or data written where every byte counts. Format for anything a human will read: debugging an API response, inspecting a config file, or reviewing data before editing it.</p>
     </div>
     <div class="faq-item">
       <h3>Is my data sent to a server?</h3>
       <p>No. Your JSON is processed entirely in your browser. Nothing is uploaded.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What is JSON minification?</h3>
-      <p>Minification removes all unnecessary whitespace from JSON, reducing its size for faster transmission.</p>
     </div>
   </section>
 <!-- RELATED:START -->
@@ -191,7 +280,7 @@
 
 <footer class="footer">
   <!-- TRUST-BYLINE:START -->
-  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-10-26">2026-10-26</time></p>
+  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-04">2026-12-04</time></p>
   <!-- TRUST-BYLINE:END -->
   <nav class="footer-nav">
     <!-- CROSS-LINK-FOOT --><a href="https://toolona.com/" rel="noopener" target="_blank" hreflang="zh-Hans">中文工具站: toolona.com</a>

@@ -42,7 +42,7 @@
       "name": "getoolkit",
       "url": "https://getoolkit.com"
     },
-    "dateModified": "2026-11-09",
+    "dateModified": "2026-12-04",
     "datePublished": "2026-11-09"
   }
   </script>
@@ -181,6 +181,26 @@
       <p>No. Parsing and scheduling happen in JavaScript in your browser. There is no server component and nothing is sent anywhere, so it is safe to paste in a schedule from a private system.</p>
     </div>
   </section>
+  <section class="faq">
+    <h2>Common cron expressions (copy-paste cheat sheet)</h2>
+    <p style="margin:0 0 10px;">Five fields: minute · hour · day-of-month · month · day-of-week. These are the schedules that cover most real jobs — paste any of them into the tool above to see the next run times.</p>
+    <div style="overflow-x:auto;">
+      <table style="border-collapse:collapse;width:100%;font-size:14px;">
+        <thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #ddd;">Expression</th><th style="text-align:left;padding:6px 10px;border-bottom:1px solid #ddd;">Meaning</th></tr></thead>
+        <tbody>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>*/5 * * * *</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Every 5 minutes</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>0 * * * *</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Every hour, on the hour</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>15,45 * * * *</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Twice an hour, at :15 and :45</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>0 0 * * *</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Every day at midnight</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>0 9 * * 1-5</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Weekdays (Mon–Fri) at 9:00 AM</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>0 12 * * 0</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Every Sunday at noon (0 = Sunday)</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>30 8 1 * *</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">First day of every month at 8:30 AM</td></tr>
+        <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><code>0 0 1 1 *</code></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Once a year, January 1st at midnight</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:10px 0 0;">Watch the classic trap: <strong>day-of-month and day-of-week are OR-ed</strong>, not AND-ed. <code>0 0 13 * 5</code> runs on the 13th <em>and</em> every Friday — not "Friday the 13th". Restricting to both requires an explicit test inside the job.</p>
+  </section>
   <section class="related">
     <h2>Further reading</h2>
     <p>Confused by the five fields? <a href="/guides/how-to-read-cron-expressions">How to read cron expressions in five minutes</a> walks through every field and the classic day-of-week trap.</p>
@@ -213,7 +233,7 @@
 
 <footer class="footer">
   <!-- TRUST-BYLINE:START -->
-  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-11-09">2026-11-09</time></p>
+  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-04">2026-12-04</time></p>
   <!-- TRUST-BYLINE:END -->
   <nav class="footer-nav">
     <!-- CROSS-LINK-FOOT --><a href="https://toolona.com/" rel="noopener" target="_blank" hreflang="zh-Hans">中文工具站: toolona.com</a>
