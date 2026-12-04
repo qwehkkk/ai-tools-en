@@ -47,7 +47,7 @@
       "url": "https://getoolkit.com"
     },
     "datePublished": "2026-12-02",
-    "dateModified": "2026-12-02",
+    "dateModified": "2026-12-03",
     "mainEntityOfPage": "https://getoolkit.com/guides/from-unclaimed-to-verified-publisher"
   }
   </script>
@@ -71,7 +71,7 @@
 <main class="container">
   <div class="tool-header">
     <h1>From Unclaimed to Verified Publisher: Hardening an Open-Source MCP Server</h1>
-    <p>We shipped a small Model Context Protocol server one afternoon. A trust-indexing service picked it up, scored it Grade C, and left it unclaimed. Within a day it was Grade B, Verified Publisher, and monitored on every push. This is the exact sequence — and the two traps that cost us time.</p>
+    <p>We shipped a small Model Context Protocol server one afternoon. <a href="https://m8ven.ai" rel="noopener" target="_blank">M8ven</a>, a trust index for AI agent tools, picked it up, scored it Grade C, and left it unclaimed. Within a day it was Grade B, Verified Publisher, and monitored on every push. This is the exact sequence — and the two traps that cost us time.</p>
   </div>
 
   <div class="prose">
@@ -80,7 +80,7 @@
     <p>Everything below actually happened to a five-tool developer server. Commit hashes, endpoints, dates and status strings are the real ones — this is a field report, not a template.</p>
 
     <h2>The starting point: auto-listed, Grade C, unclaimed</h2>
-    <p>We never asked to be indexed. The service discovered the repository from GitHub and assigned it <strong>Grade C — Emerging</strong>. Two reasons were printed on the listing:</p>
+    <p>We never asked to be indexed. M8ven discovered the repository from GitHub and assigned it <strong>Grade C — Emerging</strong>. Two reasons were printed on the listing:</p>
     <ul>
       <li><strong>No publisher claimed it.</strong> Anyone could have claimed it first.</li>
       <li><strong>A high-severity advisory in a dependency.</strong> The server used <code>zod@3.25.76</code>, affected by GHSA-mrhx-c7xc-m3w5 (memory exhaustion).</li>
@@ -139,8 +139,8 @@
       </tbody>
     </table>
 
-    <h2>The result, in the service's own words</h2>
-    <p>The grade moved from <strong>C to B</strong>. The publisher line changed to "The publisher has proven control of what we score" — that is the Verified Publisher signal. And the read record now names the exact commit: "What we read: 2 code files at commit <code>a2a8005</code>."</p>
+    <h2>The result, in M8ven's own words</h2>
+    <p>The grade moved from <strong>C to B</strong>. The publisher line changed to "The publisher has proven control of what we score" — that is the Verified Publisher signal. And the read record now names the exact commit: "What we read: 2 code files at commit <code>a2a8005</code>." You can see the live result on <a href="https://m8ven.ai/mcp/qwehkkk/getoolkit-mcp" rel="noopener" target="_blank">the getoolkit-mcp listing</a>.</p>
     <p>None of this required paying for a badge, a PR retainer, or a listing service. It required fixing real problems and then proving control of the source — which is, not coincidentally, the same thing that makes an open-source project worth citing in the first place.</p>
 
     <h2>The 30-second summary</h2>
@@ -169,8 +169,8 @@
 </main>
 
 <footer class="footer">
-      <!-- TRUST-BYLINE:START -->
-  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-02">2026-12-02</time></p>
+        <!-- TRUST-BYLINE:START -->
+  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-03">2026-12-03</time></p>
   <!-- TRUST-BYLINE:END -->
   <nav class="footer-nav">
     <!-- CROSS-LINK-FOOT --><a href="https://toolona.com/" rel="noopener" target="_blank" hreflang="zh-Hans">中文工具站: toolona.com</a>
