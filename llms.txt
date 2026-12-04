@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Home](https://getoolkit.com/): Browse all 17 free tools.
+- [Home](https://getoolkit.com/): Browse all 18 free tools.
 - [Base64 Converter](https://getoolkit.com/tools/base64-converter) — Free online Base64 converter. Encode text to Base64 or decode Base64 to text. Supports UTF-8. No signup, runs in your browser.
 - [Case Converter](https://getoolkit.com/tools/case-converter) — Free online case converter. Turn text into camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title or Sentence case at once.
 - [Color Converter](https://getoolkit.com/tools/color-converter) — Convert colors between HEX, RGB and HSL instantly. Paste any CSS color value and get every format with a live preview. Free, no signup.
@@ -14,6 +14,7 @@
 - [Image Compressor](https://getoolkit.com/tools/image-compressor) — Free online image compressor. Compress JPG, PNG, and WebP images in your browser. Resize and reduce file size without uploading. No signup, fully private.
 - [JSON to CSV Converter](https://getoolkit.com/tools/json-csv-converter) — Free online JSON to CSV converter. Paste JSON array, get CSV output instantly. Also convert CSV back to JSON. No signup, runs in browser.
 - [JSON Formatter](https://getoolkit.com/tools/json-formatter) — Free online JSON formatter. Beautify, minify, and validate JSON instantly. Paste your JSON, get formatted output. No signup, runs in browser.
+- [llms.txt Generator](https://getoolkit.com/tools/llms-txt-generator) — Free online llms.txt generator. Enter your domain, get a ready-to-fill llms.txt template plus a checklist for tracking how AI search cites your pages. No signup, runs in your browser.
 - [Lorem Ipsum Generator](https://getoolkit.com/tools/lorem-ipsum-generator) — Generate lorem ipsum placeholder text instantly. Choose paragraphs, sentences or words, copy with one click. Free, no signup, works in your browser.
 - [QR Code Generator](https://getoolkit.com/tools/qr-code-generator) — Free QR code generator: turn a link or text into a QR code, choose colours and size, download as PNG or SVG. Nothing uploaded, codes never expire.
 - [Regex Tester](https://getoolkit.com/tools/regex-tester) — Free online regex tester for JavaScript. Test a pattern with live match highlighting, capture groups and a replace preview. Nothing is uploaded.
