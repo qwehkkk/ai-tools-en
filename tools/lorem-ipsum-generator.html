@@ -42,7 +42,7 @@
       "name": "getoolkit",
       "url": "https://getoolkit.com"
     },
-    "dateModified": "2026-10-26",
+    "dateModified": "2026-12-04",
     "datePublished": "2026-10-26"
   }
   </script>
@@ -103,6 +103,38 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes. The generator is plain JavaScript running in your browser — nothing is sent to a server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many words are in a standard lorem ipsum paragraph?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The classic paragraph runs roughly 60–80 words. That word count and its word-length distribution are close to real English, which is exactly why it produces realistic-looking line breaks and page counts in mockups. This generator lets you pick paragraphs, sentences or raw words instead."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is lorem ipsum real Latin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes and no. Every word is genuine Latin and the text is cut from a real passage of Cicero's De finibus bonorum et malorum (45 BC), but the words are scrambled out of order — it no longer forms readable sentences. That is deliberate: it looks like language without meaning anything."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I translate lorem ipsum?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not meaningfully. Because the passage is scrambled, translation produces nonsense, and machine translators have famously returned bizarre results for it. If you need text that reads naturally in another language, generate it and replace it with real copy before publishing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does leaving lorem ipsum on a published page hurt SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Search engines see duplicated, semantically empty filler across many sites, and users read it as an unfinished or abandoned page. Always replace placeholder text with real copy before launch — lorem ipsum is for design and testing, never for production."
         }
       }
     ]
@@ -168,7 +200,50 @@
   <textarea id="output" readonly style="margin-top:8px;min-height:260px;" placeholder="Click Generate."></textarea>
 
   <section class="faq">
-    <h2>About Lorem Ipsum</h2>
+    <h2>At a glance</h2>
+    <ul style="margin:8px 0 0;padding-left:22px;">
+      <li>Generate <strong>paragraphs, sentences or raw words</strong> — up to 100 units at once.</li>
+      <li>Toggle the classic <em>"Lorem ipsum dolor sit amet…"</em> opening on or off.</li>
+      <li>One-click copy to clipboard, fully offline.</li>
+      <li>Runs entirely in your browser. Nothing is uploaded, no signup.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>What is Lorem Ipsum?</h2>
+    <p>Lorem ipsum is the scrambled remains of a real Latin text: Cicero's <em>De finibus bonorum et malorum</em> ("On the Ends of Good and Evil"), written in 45 BC. The filler is cut from a passage in sections 1.10.32–33 — <em>"Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit…"</em> — and the words <em>dolorem ipsum</em> ("pain itself") are where the filler got its name.</p>
+    <p>For most of the twentieth century nobody knew exactly where the text came from. That changed in the 1980s, when Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up the rare word <em>consectetur</em> in a Latin dictionary and traced it straight back to Cicero. Researchers later pinned down the exact source: the passage as printed on a page of the 1914 Loeb Classical Library edition, where a line break in H. Rackham's translation cut <em>dolorem ipsum</em> mid-sentence.</p>
+    <p>From there it spread through the printing and design world: Letraset dry-transfer sheets used it as demo text in the 1960s, and the 1980s desktop publishing program Aldus PageMaker shipped templates built around it, carrying lorem ipsum into the digital age. Every word is genuine Latin, but the passage is deliberately scrambled — it reads like language without meaning anything, so a mockup looks real while nobody stops to read the copy.</p>
+  </section>
+
+  <section class="faq">
+    <h2>When designers and developers use it</h2>
+    <ul style="margin:8px 0 0;padding-left:22px;">
+      <li><strong>Wireframes and mockups</strong> — fill a layout before the real copy exists, so stakeholders judge the design instead of the words.</li>
+      <li><strong>CMS and theme testing</strong> — check how a template handles long content, short content, headings, lists and overflow behaviour.</li>
+      <li><strong>Slides and demos</strong> — replace distracting stubs like "Text here" with text that has the visual rhythm of real copy.</li>
+      <li><strong>Print and page estimation</strong> — the word length and distribution are close to real English, so paragraph flow and page counts come out roughly right.</li>
+    </ul>
+    <p style="margin:10px 0 0;">A standard lorem ipsum paragraph runs roughly 60–80 words. Generate 10 or more paragraphs when you need to stress-test scroll behaviour or pagination rather than a single section.</p>
+  </section>
+
+  <section class="faq">
+    <h2>The lorem ipsum variants</h2>
+    <p>Lorem ipsum has spawned a whole family of themed placeholders: <strong>Bacon Ipsum</strong>, <strong>Cupcake Ipsum</strong>, <strong>Cat Ipsum</strong>, <strong>Hipster Ipsum</strong> and <strong>Legal Ipsum</strong>, among others. They work the same way — filler text with a fixed word pool — but the flavour matches the audience: a pet-product demo reads better with cat words than with Cicero. The classic remains the default because it is the most visually neutral and instantly recognisable as placeholder, which is exactly what you want when the text must not be read.</p>
+  </section>
+
+  <section class="faq">
+    <h2>When <em>not</em> to use it</h2>
+    <ul style="margin:8px 0 0;padding-left:22px;">
+      <li><strong>Never ship it to production.</strong> Placeholder left on a live page reads as unfinished or abandoned, and duplicated empty filler does your SEO no favours.</li>
+      <li><strong>Usability testing.</strong> Testers react differently to filler than to real copy — if you are testing content comprehension, use realistic draft text instead.</li>
+      <li><strong>Content-first work.</strong> When the copy <em>is</em> the design (editorial layouts, landing pages sold on words), placeholder hides the very thing you are designing.</li>
+    </ul>
+    <p style="margin:10px 0 0;">Tell clients plainly that the text is filler. Lorem ipsum exists so that nobody reads it — a client who mistakes it for final copy is a launch-day bug.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
     <div class="faq-item">
       <h3>What is lorem ipsum?</h3>
       <p>Lorem ipsum is scrambled Latin text derived from Cicero's <em>De finibus bonorum et malorum</em> (45 BC). Designers and developers have used it as placeholder copy since the 1960s because readers ignore it instead of reading it, so they focus on the layout.</p>
@@ -178,12 +253,28 @@
       <p>For a landing page mockup, 2–3 paragraphs per section is usually enough. For testing long-form layout or overflow behaviour, generate 10 or more. You can generate up to 100 units at once.</p>
     </div>
     <div class="faq-item">
+      <h3>How many words are in a standard lorem ipsum paragraph?</h3>
+      <p>The classic paragraph runs roughly 60–80 words. That word count and its word-length distribution are close to real English, which is exactly why it produces realistic-looking line breaks and page counts in mockups. This generator lets you pick paragraphs, sentences or raw words instead.</p>
+    </div>
+    <div class="faq-item">
       <h3>Why does the first sentence always repeat?</h3>
       <p>Because the classic opening ("Lorem ipsum dolor sit amet, consectetur adipiscing elit") is what makes filler text immediately recognisable as placeholder. Uncheck the box if you want random text from the start.</p>
     </div>
     <div class="faq-item">
+      <h3>Is lorem ipsum real Latin?</h3>
+      <p>Yes and no. Every word is genuine Latin and the text is cut from a real passage of Cicero's De finibus bonorum et malorum (45 BC), but the words are scrambled out of order — it no longer forms readable sentences. That is deliberate: it looks like language without meaning anything.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I translate it?</h3>
+      <p>Not meaningfully. Because the passage is scrambled, translation produces nonsense, and machine translators have famously returned bizarre results for it. If you need text that reads naturally in another language, generate it and replace it with real copy before publishing.</p>
+    </div>
+    <div class="faq-item">
       <h3>Is the text copyrighted?</h3>
       <p>No. Lorem ipsum is public domain and has been used freely for over fifty years.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does leaving lorem ipsum on a published page hurt SEO?</h3>
+      <p>Yes. Search engines see duplicated, semantically empty filler across many sites, and users read it as an unfinished or abandoned page. Always replace placeholder text with real copy before launch — lorem ipsum is for design and testing, never for production.</p>
     </div>
     <div class="faq-item">
       <h3>Does it work offline?</h3>
@@ -218,7 +309,7 @@
 
 <footer class="footer">
   <!-- TRUST-BYLINE:START -->
-  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-10-26">2026-10-26</time></p>
+  <p style="margin:10px 0 0;font-size:12.5px;color:#888;">Maintained by the <a href="https://getoolkit.com/about" style="color:#888;">getoolkit team</a> · Updated <time datetime="2026-12-04">2026-12-04</time></p>
   <!-- TRUST-BYLINE:END -->
   <nav class="footer-nav">
     <!-- CROSS-LINK-FOOT --><a href="https://toolona.com/" rel="noopener" target="_blank" hreflang="zh-Hans">中文工具站: toolona.com</a>
