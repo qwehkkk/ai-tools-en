@@ -192,6 +192,28 @@
             "Local"
           ],
           "installs": "4.4K"
+        },
+        {
+          "repo": "obra/superpowers",
+          "stars": "333.9K",
+          "desc": "An agentic skills framework and software development methodology with a battle-tested set of composable skills.",
+          "verdict": "First week on trending at 333.9K stars and +5.6K this week &mdash; the largest community skills framework on GitHub, now part of the mainstream agent-skills stack.",
+          "tags": [
+            "Framework",
+            "Multi-agent",
+            "Methodology"
+          ]
+        },
+        {
+          "repo": "elementalsouls/Claude-BugHunter",
+          "stars": "35.9K",
+          "desc": "A Claude Code skill bundle for bug hunting and red-team work: 85 skills, 16 slash commands and 681 disclosed-report patterns across 24 vulnerability classes.",
+          "verdict": "Debuted on weekly trending with +8.0K stars &mdash; the fastest-growing repo on this week's chart; a focused security skill pack with real depth.",
+          "tags": [
+            "Security",
+            "Claude Code",
+            "Skill bundle"
+          ]
         }
       ]
     },

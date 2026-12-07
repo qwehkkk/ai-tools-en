@@ -33,6 +33,14 @@
 > 判断哪份是真的：`git -C <dir> log -1 --format=%h` 必须等于 `git ls-remote origin main` 的短 SHA。
 > 2026-11-09 的周更就是做错在这份副本里，导致线上停在 11-02 整整一周。
 
+**2026-12-07：第 8 次周更 —— 当天两跑（并行首跑 + 本跑补收 2 条），共 28 条 5 类**
+- **当天两跑说明**：同一自动化再次被触发两次；首跑 09:46 提交 `a9e393f`（26 条星数全量刷新）并已推送，本跑独立用 GitHub API 复核 26 条星数**逐条一致、零修正**，补收 2 条并完成生成、验证、IndexNow 与本记录
+- 数据：**28 条 5 类**（+2：`obra/superpowers` 333.9K —— 社区 agent skills 框架，本周 trending +5.6K；`elementalsouls/Claude-BugHunter` 35.9K —— Claude Code 安全技能包，本周 trending +8.0K、全榜增长最快；0 删除），所有星数均来自 GitHub API
+- Movers TOP3（since Dec 3）：`mattpocock/skills` +3.4K（341.3K）/ `DietrichGebert/ponytail` +2.3K（206K）/ `cathrynlavery/diagram-design` +2K（79.9K）
+- 分类决策：设计/视觉产出类本周仅 `VoltAgent/awesome-design-md`（DESIGN.md 合集，非 Agent Skills 格式）与已在榜的 `diagram-design` 沾边，符合 agent skill 定义的不足 2 条 → 不新建 `Design & Output Quality`，维持 5 类；`claude-seo`（34.9K）本周未在榜 → 仍不收录
+- 本周 trending 复核：周榜 15 仓库；`anthropics/formal-math`、`p-e-w/heretic`、`zhouxiaoka/autoclip`、`stablyai/orca`、`thesysdev/openui`、`yc-software/qm`、`kunkundi/crossdesk`、`bitcoin/bitcoin` 主题不符，按"宁可少加"跳过；新条目安装数未填（沿用 11-30 补收惯例，skills.sh 月更时统一补）
+- 测试与验证：`node tests/run-all.js` 全过（**30 页 / sitemap 29 条 / 死链 0**，站点已扩至 18 工具 + 3 指南，旧基线 27/26 已过时）；线上 `Last updated 2026-12-07`、新仓库与 Movers 数字到位、sitemap lastmod 同步；IndexNow 已推送；首跑 `a9e393f` 与本跑提交均已推送并核对远程 SHA
+
 **2026-11-30：第 7 次周更 —— 当天两跑（并行运行首跑 + 本跑补收 1 条），共 26 条 5 类**
 - **当天两跑说明**：本日同一自动化被触发两次，首跑 12:51 提交 `c395418`（星数全量刷新 + 收录 `kajisho5/ffmpeg-skill` 12.7K → 25 条）并已推送；本跑独立走完 GitHub API 核实（与首跑逐条一致，零差异）、补收 1 条、验证、IndexNow 与本记录
 - 数据：**26 条 5 类**（+2 新增：`kajisho5/ffmpeg-skill` 12.7K —— 连续两周在榜、主题明确；`obsidianmd/obsidian-skills` 55.1K —— Obsidian 官方 agent skills，本周 trending 在榜、主题明确，放分类 3；0 删除）
