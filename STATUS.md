@@ -8,6 +8,12 @@
 
 ## 线上事实
 
+**2026-12-14：第 10 期周更 —— 新增 2 条并新建 Design 分类，共 30 条 6 类**
+- 数据：28 条现有条目星数逐个按 GitHub API 刷新，新增 `VoltAgent/awesome-design-md` 140.1K 与 `tt-a1i/archify` 109.7K，0 删除；`updated=2026-12-14`。
+- Movers TOP3（since Dec 7）：`DietrichGebert/ponytail` +6.1K（212.1K）/ `mattpocock/skills` +5.1K（346.4K）/ `cloudflare/security-audit-skill` +4.3K（87.1K）。
+- 分类决策：设计/视觉产出类本周有 `awesome-design-md`、`archify` 两条在榜 → 新建 `Design & Output Quality`，并把 `cathrynlavery/diagram-design` 从 Engineering & Workflow 移入；`claude-seo` 未在榜，不收录。
+- 提交前验证：generate-skills-page / generate-sitemap 成功，`node tests/run-all.js` 8 套件全过（JSON-LD 61 块 invalid=0、死链 0、sitemap 30 条）。部署后 check-live、特征串与 IndexNow 结果见本期报告第五节，避免为记录验证结果制造第二次提交。
+
 | 项 | 值 |
 |---|---|
 | 地址 | https://getoolkit.com |
