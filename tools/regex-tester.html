@@ -156,6 +156,12 @@
   </div>
 
   <label for="test">Test string</label>
+  <div class="file-bar" data-file-tools data-target="test" data-max="26214400" id="rxFileBar" data-accept=".txt,.log,.json,.csv,text/plain">
+    <input type="file" id="rxFileBarInput">
+    <label class="file-pick" for="rxFileBarInput">Open file</label>
+    <span class="file-hint">or drop a text file here</span>
+    <span class="file-meta"></span>
+  </div>
   <textarea id="test" spellcheck="false" placeholder="Paste the text you want to match against." style="margin-top:8px; min-height:150px;"></textarea>
 
   <label for="replacement" style="margin-top:16px;">Replacement (optional)</label>
@@ -165,6 +171,7 @@
     <button class="btn" onclick="run()">Test</button>
     <button class="btn btn-secondary" onclick="loadSample()">Load example</button>
     <button class="btn btn-secondary" onclick="copyMatches()">Copy matches</button>
+    <button class="btn btn-secondary" data-download="replaced" data-filename="replaced.txt">Download replaced</button>
     <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
   </div>
 
@@ -256,6 +263,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/regex-tester.js"></script>
 </body>
 </html>

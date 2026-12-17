@@ -163,10 +163,22 @@
   <div class="diff-inputs">
     <div class="diff-pane">
       <label for="left">Original</label>
+      <div class="file-bar" data-file-tools data-target="left" data-max="26214400" id="diffLeftBar">
+        <input type="file" id="diffLeftBarInput">
+        <label class="file-pick" for="diffLeftBarInput">Open file</label>
+        <span class="file-hint">or drop the original here</span>
+        <span class="file-meta"></span>
+      </div>
       <textarea id="left" spellcheck="false" placeholder="Paste the original text here."></textarea>
     </div>
     <div class="diff-pane">
       <label for="right">Modified</label>
+      <div class="file-bar" data-file-tools data-target="right" data-max="26214400" id="diffRightBar">
+        <input type="file" id="diffRightBarInput">
+        <label class="file-pick" for="diffRightBarInput">Open file</label>
+        <span class="file-hint">or drop the modified here</span>
+        <span class="file-meta"></span>
+      </div>
       <textarea id="right" spellcheck="false" placeholder="Paste the modified text here."></textarea>
     </div>
   </div>
@@ -189,6 +201,7 @@
     <button class="btn btn-secondary" onclick="swap()">Swap</button>
     <button class="btn btn-secondary" onclick="loadSample()">Load example</button>
     <button class="btn btn-secondary" onclick="copyDiff()">Copy diff</button>
+    <button class="btn btn-secondary" data-download="diffView" data-filename="diff.txt">Download diff</button>
     <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
   </div>
 
@@ -299,6 +312,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/text-diff.js"></script>
 </body>
 </html>

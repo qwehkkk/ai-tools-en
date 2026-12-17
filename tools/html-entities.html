@@ -137,6 +137,12 @@
   </div>
 
   <label for="input">Your text:</label>
+  <div class="file-bar" data-file-tools data-target="input" data-max="26214400" id="heFileBar" data-accept=".txt,.html,.xml,text/plain">
+    <input type="file" id="heFileBarInput">
+    <label class="file-pick" for="heFileBarInput">Open file</label>
+    <span class="file-hint">or drop a text file here</span>
+    <span class="file-meta"></span>
+  </div>
   <textarea id="input" placeholder="&lt;p&gt;Tom &amp; Jerry said &quot;hi&quot;&lt;/p&gt;" style="margin-top:8px;"></textarea>
 
   <div class="btn-row">
@@ -144,6 +150,7 @@
     <button class="btn btn-secondary" onclick="encodeAll()">Encode non-ASCII</button>
     <button class="btn btn-secondary" onclick="decodeAll()">Decode</button>
     <button class="btn btn-secondary" onclick="copyResult()">Copy Result</button>
+    <button class="btn btn-secondary" data-download="output" data-filename="entities.txt">Download Result</button>
     <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
   </div>
 
@@ -221,6 +228,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/html-entities.js"></script>
 </body>
 </html>

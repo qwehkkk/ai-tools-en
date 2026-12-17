@@ -137,12 +137,19 @@
   </div>
 
   <label for="input">Input (JSON array or CSV):</label>
+  <div class="file-bar" data-file-tools data-target="input" data-max="26214400" id="jcFileBar" data-accept=".json,.csv,.txt">
+    <input type="file" id="jcFileBarInput">
+    <label class="file-pick" for="jcFileBarInput">Open file</label>
+    <span class="file-hint">or drop a .json / .csv file here</span>
+    <span class="file-meta"></span>
+  </div>
   <textarea id="input" placeholder='[{"name":"John","age":30},{"name":"Jane","age":25}]' style="margin-top:8px;"></textarea>
 
   <div class="btn-row">
     <button class="btn" onclick="jsonToCsv()">JSON &rarr; CSV</button>
     <button class="btn-secondary btn" onclick="csvToJson()">CSV &rarr; JSON</button>
     <button class="btn-secondary btn" onclick="copyOutput()">Copy Result</button>
+  <button class="btn-secondary btn" data-download="output" data-filename="converted.txt">Download Result</button>
     <button class="btn-secondary btn" onclick="downloadResult()">Download</button>
     <button class="btn-secondary btn" onclick="clearAll()">Clear</button>
   </div>
@@ -217,6 +224,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/json-csv-converter.js"></script>
 </body>
 </html>

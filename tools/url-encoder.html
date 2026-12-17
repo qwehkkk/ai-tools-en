@@ -129,12 +129,19 @@
   </div>
 
   <label for="input">Input text:</label>
+  <div class="file-bar" data-file-tools data-target="input" data-max="26214400" id="ueFileBar" data-accept=".txt,.json,.csv,text/plain">
+    <input type="file" id="ueFileBarInput">
+    <label class="file-pick" for="ueFileBarInput">Open file</label>
+    <span class="file-hint">or drop a text file here</span>
+    <span class="file-meta"></span>
+  </div>
   <textarea id="input" placeholder="Type or paste text here..." style="margin-top:8px;"></textarea>
 
   <div class="btn-row">
     <button class="btn" onclick="encodeURL()">Encode URL</button>
     <button class="btn-secondary btn" onclick="decodeURL()">Decode URL</button>
     <button class="btn-secondary btn" onclick="copyOutput()">Copy Result</button>
+    <button class="btn-secondary btn" data-download="output" data-filename="encoded.txt">Download Result</button>
     <button class="btn-secondary btn" onclick="clearAll()">Clear</button>
   </div>
 
@@ -208,6 +215,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/url-encoder.js"></script>
 </body>
 </html>

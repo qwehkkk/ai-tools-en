@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base64 Converter - Encode &amp; Decode Online | GetToolkit</title>
-  <meta name="description" content="Free online Base64 converter. Encode text to Base64 or decode Base64 to text. Supports UTF-8. No signup, runs in your browser.">
+  <meta name="description" content="Free Base64 converter for text, images and files. Encode or decode, make data URIs, URL-safe and hex output, preview images. All in your browser.">
   <link rel="canonical" href="https://getoolkit.com/tools/base64-converter">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GetToolkit">
   <meta property="og:title" content="Base64 Converter - Encode &amp; Decode Online | GetToolkit">
-  <meta property="og:description" content="Free online Base64 converter. Encode text to Base64 or decode Base64 to text. Supports UTF-8. No signup, runs in your browser.">
+  <meta property="og:description" content="Free Base64 converter for text, images and files. Encode or decode, make data URIs, URL-safe and hex output, preview images. All in your browser.">
   <meta property="og:url" content="https://getoolkit.com/tools/base64-converter">
   <meta property="og:image" content="https://getoolkit.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -102,7 +102,47 @@
         "name": "Can I encode an image or other file here?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not directly. This page works with text: paste the text you want to encode, or a Base64 string you want to decode. Turning a file into Base64 means reading it as bytes first, which a text box cannot do."
+          "text": "Yes. Switch to the Image / file tab and choose or drop any file up to 25 MB. The browser reads it as bytes with the FileReader API, then you get standard Base64, a URL-safe variant, a data URI or hex, plus an image preview when the file is a picture."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a data URI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A data URI embeds a file directly in HTML or CSS: data:, the MIME type, ;base64, and the encoded bytes. Choose \"Data URI\" as the output format to get one ready to paste into an img src or a background-image rule."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I use URL-safe Base64?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard Base64 uses + and /, which break inside URLs and cookies. The URL-safe variant swaps them for - and _ and drops the = padding, so JWTs, query parameters and cookie values pass through unchanged."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my files uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The file is read with the browser's FileReader API and encoded locally in JavaScript. Nothing leaves your device, and the page makes no network request containing your data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How large a file can I encode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool accepts files up to 25 MB. Base64 adds roughly 33 percent to the size, so a 10 MB photo becomes about 13 MB of text; for very large files downloading the result is more practical than copying it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn Base64 back into the original file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Paste the encoded string in Text mode and click Decode. If the result is an image the tool shows a preview, and a Download decoded file button saves the original bytes with the right MIME type."
         }
       }
     ]
@@ -133,16 +173,48 @@
   <!-- CRUMBS:END -->
   <div class="tool-header">
     <h1>Base64 Converter</h1>
-    <p>Encode text to Base64 or decode Base64 back to text. Supports UTF-8 characters.</p>
+    <p>Encode and decode text, images and any file. Generate data URIs, URL-safe Base64 and hex. Everything runs in your browser.</p>
   </div>
 
-  <label for="input">Input text:</label>
-  <textarea id="input" placeholder="Type or paste text here..." style="margin-top:8px;"></textarea>
+  <div class="btn-row" role="group" aria-label="Input mode">
+    <button class="btn" id="tabText" onclick="switchMode('text')">Text</button>
+    <button class="btn-secondary btn" id="tabFile" onclick="switchMode('file')">Image / file</button>
+  </div>
+
+  <div id="textMode">
+    <label for="input">Input text or encoded string:</label>
+    <textarea id="input" placeholder="Type or paste text here..." style="margin-top:8px;"></textarea>
+    <p class="file-note">Decode also accepts data URIs, URL-safe Base64, unpadded input and plain hex.</p>
+  </div>
+
+  <div id="fileMode" style="display:none;">
+    <div class="file-bar" data-file-tools data-as="bytes" data-max="26214400" id="base64FileBar" data-accept="image/*,.pdf,.json,.txt,.csv,.zip">
+      <input type="file" id="base64FileInput">
+      <label class="file-pick" for="base64FileInput">Choose image or file</label>
+      <span class="file-hint">or drop it here (up to 25 MB)</span>
+      <span class="file-meta"></span>
+    </div>
+    <div class="file-card" id="fileCard" style="display:none;"></div>
+  </div>
+
+  <div class="file-preview" id="filePreview">
+    <img id="previewImg" alt="Preview of the selected or decoded image">
+    <div class="meta" id="previewMeta"></div>
+  </div>
 
   <div class="btn-row">
-    <button class="btn" onclick="encodeBase64()">Encode to Base64</button>
-    <button class="btn-secondary btn" onclick="decodeBase64()">Decode from Base64</button>
+    <label for="outputFormat" style="margin:0;">Output:</label>
+    <select id="outputFormat" style="padding:7px 10px;font-size:13px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);">
+      <option value="std">Standard Base64</option>
+      <option value="url">URL-safe Base64</option>
+      <option value="data">Data URI</option>
+      <option value="hex">Hex</option>
+    </select>
+    <button class="btn" onclick="encodeCurrent()">Encode</button>
+    <button class="btn-secondary btn" onclick="decodeBase64()">Decode</button>
     <button class="btn-secondary btn" onclick="copyOutput()">Copy Result</button>
+    <button class="btn-secondary btn" data-download="output" data-filename="base64-result.txt">Download Result</button>
+    <button class="btn-secondary btn" id="downloadDecodedBtn" onclick="downloadDecoded()" style="display:none;">Download decoded file</button>
     <button class="btn-secondary btn" onclick="clearAll()">Clear</button>
   </div>
 
@@ -188,7 +260,27 @@
     </div>
     <div class="faq-item">
       <h3>Can I encode an image or other file here?</h3>
-      <p>Not directly. This page works with text: paste the text you want to encode, or a Base64 string you want to decode. Turning a file into Base64 means reading it as bytes first, which a text box cannot do.</p>
+      <p>Yes. Switch to the Image / file tab and choose or drop any file up to 25 MB. The browser reads it as bytes with the FileReader API, then you get standard Base64, a URL-safe variant, a data URI or hex, plus an image preview when the file is a picture.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is a data URI?</h3>
+      <p>A data URI embeds a file directly in HTML or CSS: data:, the MIME type, ;base64, and the encoded bytes. Choose "Data URI" as the output format to get one ready to paste into an img src or a background-image rule.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When should I use URL-safe Base64?</h3>
+      <p>Standard Base64 uses + and /, which break inside URLs and cookies. The URL-safe variant swaps them for - and _ and drops the = padding, so JWTs, query parameters and cookie values pass through unchanged.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my files uploaded anywhere?</h3>
+      <p>No. The file is read with the browser's FileReader API and encoded locally in JavaScript. Nothing leaves your device, and the page makes no network request containing your data.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How large a file can I encode?</h3>
+      <p>The tool accepts files up to 25 MB. Base64 adds roughly 33 percent to the size, so a 10 MB photo becomes about 13 MB of text; for very large files downloading the result is more practical than copying it.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I turn Base64 back into the original file?</h3>
+      <p>Yes. Paste the encoded string in Text mode and click Decode. If the result is an image the tool shows a preview, and a Download decoded file button saves the original bytes with the right MIME type.</p>
     </div>
   </section>
   <section class="related">
@@ -237,6 +329,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/base64-converter.js"></script>
 </body>
 </html>

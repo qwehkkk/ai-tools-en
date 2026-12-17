@@ -26,7 +26,37 @@
   {
     "name": "base64-converter :: Can I encode an image or other file here?",
     "keywords": [],
-    "desc": "Not directly. This page works with text: paste the text you want to encode, or a Base64 string you want to decode. Turning a file into Base64 means reading it as bytes first, which a text box cannot do.",
+    "desc": "Yes. Switch to the Image / file tab and choose or drop any file up to 25 MB. The browser reads it as bytes with the FileReader API, then you get standard Base64, a URL-safe variant, a data URI or hex, plus an image preview when the file is a picture.",
+    "page": "tools/base64-converter.html"
+  },
+  {
+    "name": "base64-converter :: What is a data URI?",
+    "keywords": [],
+    "desc": "A data URI embeds a file directly in HTML or CSS: data:, the MIME type, ;base64, and the encoded bytes. Choose \"Data URI\" as the output format to get one ready to paste into an img src or a background-image rule.",
+    "page": "tools/base64-converter.html"
+  },
+  {
+    "name": "base64-converter :: When should I use URL-safe Base64?",
+    "keywords": [],
+    "desc": "Standard Base64 uses + and /, which break inside URLs and cookies. The URL-safe variant swaps them for - and _ and drops the = padding, so JWTs, query parameters and cookie values pass through unchanged.",
+    "page": "tools/base64-converter.html"
+  },
+  {
+    "name": "base64-converter :: Are my files uploaded anywhere?",
+    "keywords": [],
+    "desc": "No. The file is read with the browser's FileReader API and encoded locally in JavaScript. Nothing leaves your device, and the page makes no network request containing your data.",
+    "page": "tools/base64-converter.html"
+  },
+  {
+    "name": "base64-converter :: How large a file can I encode?",
+    "keywords": [],
+    "desc": "The tool accepts files up to 25 MB. Base64 adds roughly 33 percent to the size, so a 10 MB photo becomes about 13 MB of text; for very large files downloading the result is more practical than copying it.",
+    "page": "tools/base64-converter.html"
+  },
+  {
+    "name": "base64-converter :: Can I turn Base64 back into the original file?",
+    "keywords": [],
+    "desc": "Yes. Paste the encoded string in Text mode and click Decode. If the result is an image the tool shows a preview, and a Download decoded file button saves the original bytes with the right MIME type.",
     "page": "tools/base64-converter.html"
   },
   {
@@ -234,15 +264,75 @@
     "page": "tools/json-csv-converter.html"
   },
   {
+    "name": "json-formatter :: \"Unexpected token '<'\"",
+    "keywords": [],
+    "desc": "You pasted HTML, not JSON — typically an error page returned by an API instead of the data you expected. Look at what your source actually returned before re-pasting.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: \"Unexpected token '''\"",
+    "keywords": [],
+    "desc": "JSON strings and property names accept only double quotes. Single quotes are valid in JavaScript object literals but not in JSON. Swap them, and remember to escape any inner double quotes with a backslash.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: \"Unexpected token '}'\" after a comma",
+    "keywords": [],
+    "desc": "A trailing comma: {\"a\":1,} is legal JavaScript but illegal JSON. Delete the comma before the closing brace or bracket.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: \"Unexpected end of JSON input\"",
+    "keywords": [],
+    "desc": "The text stops mid-structure — an unclosed } or ] at the end, usually from an incomplete copy or a truncated log line. Count your brackets; this tool's Validate button will point at where parsing stopped.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: \"Unexpected token n / property names must be double-quoted\"",
+    "keywords": [],
+    "desc": "Unquoted keys like {name: \"x\"} come from JavaScript source code, not JSON data. Quote every property name.",
+    "page": "tools/json-formatter.html"
+  },
+  {
     "name": "json-formatter :: What is JSON formatting?",
     "keywords": [],
     "desc": "JSON formatting (also called beautifying or pretty-printing) adds proper indentation and line breaks to JSON data, making it easier to read and debug.",
     "page": "tools/json-formatter.html"
   },
   {
-    "name": "json-formatter :: Is this tool free?",
+    "name": "json-formatter :: What is JSON minification?",
     "keywords": [],
-    "desc": "Yes, completely free. No signup, no limits. All processing happens in your browser.",
+    "desc": "Minification removes all unnecessary whitespace from JSON, reducing its size for faster transmission. It is the inverse of formatting: the same data, stripped to the fewest bytes. Formatting is for humans, minification is for the wire.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: Why do I get an \"Unexpected token\" error?",
+    "keywords": [],
+    "desc": "The parser hit a character that cannot start a JSON value at that position. The most common causes: pasted HTML instead of JSON (Unexpected token '<'), single quotes around strings or keys (JSON only allows double quotes), unquoted property names such as {name: \"x\"}, or trailing commas before a closing brace, which JavaScript object literals allow but the JSON specification does not.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: Why do I get \"Unexpected end of JSON input\"?",
+    "keywords": [],
+    "desc": "The JSON text stops before every opened bracket and brace is closed — usually the input was truncated while copying from a terminal, log file or API response. Check the end of your input for a missing } or ].",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: Does JSON allow trailing commas or single quotes?",
+    "keywords": [],
+    "desc": "No to both. The JSON specification (RFC 8259) requires double-quoted strings and property names, and forbids a comma after the last member of an object or array. These constructs are legal in JavaScript object literals, which is why code copied from a .js file often fails to parse as JSON.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: Is there a size limit for the JSON I format?",
+    "keywords": [],
+    "desc": "Nothing is uploaded, so there is no server limit. You can open local files up to 25 MB; large files are kept in memory instead of being pushed into the editor box, and the full result is saved with Download Result. For tens of megabytes, a command-line tool like jq is still faster.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: When should I minify JSON instead of formatting it?",
+    "keywords": [],
+    "desc": "Minify for storage and transport: request bodies sent to APIs, cached config, or data written where every byte counts. Format for anything a human will read: debugging an API response, inspecting a config file, or reviewing data before editing it.",
     "page": "tools/json-formatter.html"
   },
   {
@@ -252,10 +342,52 @@
     "page": "tools/json-formatter.html"
   },
   {
-    "name": "json-formatter :: What is JSON minification?",
+    "name": "json-formatter :: Can I open a JSON file without pasting it?",
     "keywords": [],
-    "desc": "Minification removes all unnecessary whitespace from JSON, reducing its size for faster transmission.",
+    "desc": "Yes. Use Open JSON file or drop a .json file onto the bar. The browser reads it locally and formats it straight away, so you never have to open a huge file in a text editor and copy the contents into a textarea.",
     "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: What happens with very large JSON files?",
+    "keywords": [],
+    "desc": "Files above 512 KB stay in memory rather than being loaded into the visible editor, which keeps the page responsive. The output box shows a truncated preview, and Download Result always saves the complete formatted or minified text.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: Can I edit a file after loading it?",
+    "keywords": [],
+    "desc": "For files under 1 MB, click Load into editor to move the text into the editable box. Once you type there, edits take priority over the loaded file, so what you see is exactly what gets formatted.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "json-formatter :: How do I save the formatted JSON?",
+    "keywords": [],
+    "desc": "Click Download Result to save the full output as a .json file. This is much easier than selecting megabytes of text in a browser box; Copy Result still works for smaller snippets you want in the clipboard.",
+    "page": "tools/json-formatter.html"
+  },
+  {
+    "name": "llms-txt-generator :: What is llms.txt?",
+    "keywords": [],
+    "desc": "llms.txt is a proposal for a file placed at the root of a website (https://example.com/llms.txt) that gives AI models and agents a concise, markdown-formatted overview of the site: what it is, what its key pages do, and how to use them. It follows a convention similar to robots.txt and sitemap.xml, but is written for large language models rather than crawlers.",
+    "page": "tools/llms-txt-generator.html"
+  },
+  {
+    "name": "llms-txt-generator :: Where do I put the generated file?",
+    "keywords": [],
+    "desc": "Upload it to the root of your domain so it resolves at https://yourdomain.com/llms.txt. It must be reachable over HTTPS without redirects or authentication, and served as plain text.",
+    "page": "tools/llms-txt-generator.html"
+  },
+  {
+    "name": "llms-txt-generator :: Does llms.txt improve my AI search traffic?",
+    "keywords": [],
+    "desc": "It is not a guaranteed ranking factor. It helps AI systems describe and link to your pages accurately, which removes one source of misattribution. Track results in Google Search Console's Generative AI features report: impressions, clicks, CTR and impression share show whether AI answers include your site.",
+    "page": "tools/llms-txt-generator.html"
+  },
+  {
+    "name": "llms-txt-generator :: How do I know if AI search engines cite my site?",
+    "keywords": [],
+    "desc": "In Google Search Console, open Performance and look for the Generative AI features report. It shows clicks, impressions and CTR from AI Overviews and AI Mode, plus an impression share figure. Record a baseline now and re-check weekly, because the reporting is still in beta and the metric definitions may change.",
+    "page": "tools/llms-txt-generator.html"
   },
   {
     "name": "lorem-ipsum-generator :: What is lorem ipsum?",
@@ -270,15 +402,39 @@
     "page": "tools/lorem-ipsum-generator.html"
   },
   {
+    "name": "lorem-ipsum-generator :: How many words are in a standard lorem ipsum paragraph?",
+    "keywords": [],
+    "desc": "The classic paragraph runs roughly 60–80 words. That word count and its word-length distribution are close to real English, which is exactly why it produces realistic-looking line breaks and page counts in mockups. This generator lets you pick paragraphs, sentences or raw words instead.",
+    "page": "tools/lorem-ipsum-generator.html"
+  },
+  {
     "name": "lorem-ipsum-generator :: Why does the first sentence always repeat?",
     "keywords": [],
     "desc": "Because the classic opening (\"Lorem ipsum dolor sit amet, consectetur adipiscing elit\") is what makes filler text immediately recognisable as placeholder. Uncheck the box if you want random text from the start.",
     "page": "tools/lorem-ipsum-generator.html"
   },
   {
+    "name": "lorem-ipsum-generator :: Is lorem ipsum real Latin?",
+    "keywords": [],
+    "desc": "Yes and no. Every word is genuine Latin and the text is cut from a real passage of Cicero's De finibus bonorum et malorum (45 BC), but the words are scrambled out of order — it no longer forms readable sentences. That is deliberate: it looks like language without meaning anything.",
+    "page": "tools/lorem-ipsum-generator.html"
+  },
+  {
+    "name": "lorem-ipsum-generator :: Can I translate it?",
+    "keywords": [],
+    "desc": "Not meaningfully. Because the passage is scrambled, translation produces nonsense, and machine translators have famously returned bizarre results for it. If you need text that reads naturally in another language, generate it and replace it with real copy before publishing.",
+    "page": "tools/lorem-ipsum-generator.html"
+  },
+  {
     "name": "lorem-ipsum-generator :: Is the text copyrighted?",
     "keywords": [],
     "desc": "No. Lorem ipsum is public domain and has been used freely for over fifty years.",
+    "page": "tools/lorem-ipsum-generator.html"
+  },
+  {
+    "name": "lorem-ipsum-generator :: Does leaving lorem ipsum on a published page hurt SEO?",
+    "keywords": [],
+    "desc": "Yes. Search engines see duplicated, semantically empty filler across many sites, and users read it as an unfinished or abandoned page. Always replace placeholder text with real copy before launch — lorem ipsum is for design and testing, never for production.",
     "page": "tools/lorem-ipsum-generator.html"
   },
   {
@@ -387,6 +543,24 @@
     "name": "text-diff :: Is my text uploaded anywhere?",
     "keywords": [],
     "desc": "No. Both texts stay in your browser and the comparison is done in JavaScript. There is no server component, and nothing to upload to. You can disconnect from the network after the page loads and it will still work.",
+    "page": "tools/text-diff.html"
+  },
+  {
+    "name": "text-diff :: What do the colours in the result mean?",
+    "keywords": [],
+    "desc": "Green lines are additions that exist only on the right side, red lines are removals that exist only on the left, and a red line paired with a green line is a changed line shown as one unit. The two line-number columns show each side's numbering, so you can jump back to the original files.",
+    "page": "tools/text-diff.html"
+  },
+  {
+    "name": "text-diff :: Can I compare two files?",
+    "keywords": [],
+    "desc": "Yes — open both files, copy each one's contents, and paste them into the left and right panes. The tool compares the text itself, not file metadata, and it normalises CRLF, CR and LF line endings first, so a Windows file and a Unix file compare cleanly.",
+    "page": "tools/text-diff.html"
+  },
+  {
+    "name": "text-diff :: Is this the same as git diff?",
+    "keywords": [],
+    "desc": "Same family, fewer features. git diff also uses a longest-common-subsequence algorithm (Myers' variant), so the core added/removed/changed output matches. What git adds on top: hunk headers, rename detection, three-way merges and context options. For quickly answering \"what changed between these two versions\", this tool gives the same answer with zero setup.",
     "page": "tools/text-diff.html"
   },
   {

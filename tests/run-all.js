@@ -15,6 +15,7 @@ const py = isWin
   : 'python3';
 
 const suites = [
+  ['file utils', 'node', ['tests/test-file-utils.js'], /passed/],
   ['text diff', 'node', ['tests/test-text-diff.js'], /passed/],
   ['regex tester', 'node', ['tests/test-regex.js'], /passed/],
   ['case converter', 'node', ['tests/test-case.js'], /passed/],

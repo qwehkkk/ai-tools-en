@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON Formatter - Beautify &amp; Validate JSON Online | GetToolkit</title>
-  <meta name="description" content="Free online JSON formatter. Beautify, minify, and validate JSON instantly. Paste your JSON, get formatted output. No signup, runs in browser.">
+  <meta name="description" content="Free JSON formatter that opens local files without pasting. Beautify, minify and validate large JSON, then download the result. Runs in your browser.">
   <link rel="canonical" href="https://getoolkit.com/tools/json-formatter">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GetToolkit">
   <meta property="og:title" content="JSON Formatter - Beautify &amp; Validate JSON Online | GetToolkit">
-  <meta property="og:description" content="Free online JSON formatter. Beautify, minify, and validate JSON instantly. Paste your JSON, get formatted output. No signup, runs in browser.">
+  <meta property="og:description" content="Free JSON formatter that opens local files without pasting. Beautify, minify and validate large JSON, then download the result. Runs in your browser.">
   <meta property="og:url" content="https://getoolkit.com/tools/json-formatter">
   <meta property="og:image" content="https://getoolkit.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -67,6 +67,46 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "\"Unexpected token '<'\"",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You pasted HTML, not JSON — typically an error page returned by an API instead of the data you expected. Look at what your source actually returned before re-pasting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "\"Unexpected token '''\"",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "JSON strings and property names accept only double quotes. Single quotes are valid in JavaScript object literals but not in JSON. Swap them, and remember to escape any inner double quotes with a backslash."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "\"Unexpected token '}'\" after a comma",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A trailing comma: {\"a\":1,} is legal JavaScript but illegal JSON. Delete the comma before the closing brace or bracket."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "\"Unexpected end of JSON input\"",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The text stops mid-structure — an unclosed } or ] at the end, usually from an incomplete copy or a truncated log line. Count your brackets; this tool's Validate button will point at where parsing stopped."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "\"Unexpected token n / property names must be double-quoted\"",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unquoted keys like {name: \"x\"} come from JavaScript source code, not JSON data. Quote every property name."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "What is JSON formatting?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -110,7 +150,7 @@
         "name": "Is there a size limit for the JSON I format?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no upload limit because nothing is uploaded — formatting runs locally in your browser. Files of a few megabytes format without problems; for very large files (tens of megabytes or more) a command-line tool such as jq will be faster than any browser textarea."
+          "text": "Nothing is uploaded, so there is no server limit. You can open local files up to 25 MB; large files are kept in memory instead of being pushed into the editor box, and the full result is saved with Download Result. For tens of megabytes, a command-line tool like jq is still faster."
         }
       },
       {
@@ -127,6 +167,38 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. Your JSON is processed entirely in your browser. Nothing is uploaded."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I open a JSON file without pasting it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use Open JSON file or drop a .json file onto the bar. The browser reads it locally and formats it straight away, so you never have to open a huge file in a text editor and copy the contents into a textarea."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens with very large JSON files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Files above 512 KB stay in memory rather than being loaded into the visible editor, which keeps the page responsive. The output box shows a truncated preview, and Download Result always saves the complete formatted or minified text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I edit a file after loading it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For files under 1 MB, click Load into editor to move the text into the editable box. Once you type there, edits take priority over the loaded file, so what you see is exactly what gets formatted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I save the formatted JSON?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click Download Result to save the full output as a .json file. This is much easier than selecting megabytes of text in a browser box; Copy Result still works for smaller snippets you want in the clipboard."
         }
       }
     ]
@@ -157,17 +229,27 @@
   <!-- CRUMBS:END -->
   <div class="tool-header">
     <h1>JSON Formatter</h1>
-    <p>Beautify, minify, and validate your JSON data. Paste your JSON below and click Format.</p>
+    <p>Beautify, minify and validate JSON. Paste it or open a local file up to 25 MB, then download the result instead of copying it.</p>
   </div>
 
+  <div class="file-bar" data-file-tools data-as="text" data-max="26214400" id="jsonFileBar" data-accept=".json,.txt,application/json,text/plain">
+    <input type="file" id="jsonFileInput">
+    <label class="file-pick" for="jsonFileInput">Open JSON file</label>
+    <span class="file-hint">or drop it here (up to 25 MB)</span>
+    <span class="file-meta"></span>
+  </div>
+  <div class="file-card" id="jsonFileCard" style="display:none;"></div>
+  <p class="file-note" id="editorHint" style="display:none;"></p>
+
   <label for="input">Paste JSON here:</label>
-  <textarea id="input" placeholder='{"name":"John","age":30,"city":"New York"}' style="margin-top:8px;"></textarea>
+  <textarea id="input" oninput="onEditorInput()" placeholder='{"name":"John","age":30,"city":"New York"}' style="margin-top:8px;"></textarea>
 
   <div class="btn-row">
     <button class="btn" onclick="formatJSON()">Format</button>
     <button class="btn-secondary btn" onclick="minifyJSON()">Minify</button>
     <button class="btn-secondary btn" onclick="validateJSON()">Validate</button>
     <button class="btn-secondary btn" onclick="copyOutput()">Copy Result</button>
+    <button class="btn-secondary btn" onclick="downloadResult()">Download Result</button>
     <button class="btn-secondary btn" onclick="clearAll()">Clear</button>
   </div>
 
@@ -241,7 +323,7 @@
     </div>
     <div class="faq-item">
       <h3>Is there a size limit for the JSON I format?</h3>
-      <p>There is no upload limit because nothing is uploaded — formatting runs locally in your browser. Files of a few megabytes format without problems; for very large files (tens of megabytes or more) a command-line tool such as jq will be faster than any browser textarea.</p>
+      <p>Nothing is uploaded, so there is no server limit. You can open local files up to 25 MB; large files are kept in memory instead of being pushed into the editor box, and the full result is saved with Download Result. For tens of megabytes, a command-line tool like jq is still faster.</p>
     </div>
     <div class="faq-item">
       <h3>When should I minify JSON instead of formatting it?</h3>
@@ -250,6 +332,22 @@
     <div class="faq-item">
       <h3>Is my data sent to a server?</h3>
       <p>No. Your JSON is processed entirely in your browser. Nothing is uploaded.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I open a JSON file without pasting it?</h3>
+      <p>Yes. Use Open JSON file or drop a .json file onto the bar. The browser reads it locally and formats it straight away, so you never have to open a huge file in a text editor and copy the contents into a textarea.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What happens with very large JSON files?</h3>
+      <p>Files above 512 KB stay in memory rather than being loaded into the visible editor, which keeps the page responsive. The output box shows a truncated preview, and Download Result always saves the complete formatted or minified text.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I edit a file after loading it?</h3>
+      <p>For files under 1 MB, click Load into editor to move the text into the editable box. Once you type there, edits take priority over the loaded file, so what you see is exactly what gets formatted.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I save the formatted JSON?</h3>
+      <p>Click Download Result to save the full output as a .json file. This is much easier than selecting megabytes of text in a browser box; Copy Result still works for smaller snippets you want in the clipboard.</p>
     </div>
   </section>
 <!-- RELATED:START -->
@@ -294,6 +392,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/json-formatter.js"></script>
 </body>
 </html>

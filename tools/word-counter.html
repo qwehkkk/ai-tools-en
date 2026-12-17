@@ -129,6 +129,12 @@
   </div>
 
   <label for="input">Paste or type your text:</label>
+  <div class="file-bar" data-file-tools data-target="input" data-max="26214400" id="wcFileBar" data-dispatch="input" data-accept=".txt,.md,.csv,.json,.html,text/plain">
+    <input type="file" id="wcFileBarInput">
+    <label class="file-pick" for="wcFileBarInput">Open file</label>
+    <span class="file-hint">or drop a text file here</span>
+    <span class="file-meta"></span>
+  </div>
   <textarea id="input" placeholder="Start typing..." style="margin-top:8px; min-height:240px;"></textarea>
 
   <div class="stats-grid" style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px;">
@@ -245,6 +251,7 @@
   <p>&copy; 2026 GetToolkit. All processing happens in your browser.</p>
 </footer>
 
+<script src="../js/file-utils.js"></script>
 <script src="../js/word-counter.js"></script>
 </body>
 </html>
