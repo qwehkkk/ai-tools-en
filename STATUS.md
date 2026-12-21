@@ -8,6 +8,12 @@
 
 ## 线上事实
 
+**2026-12-21：第 11 期周更 —— 新增 1 条 Google 官方 skills，共 31 条 6 类**
+- 数据：30 条现有条目星数逐个按 GitHub API 刷新；新增 `google-gemini/gemini-skills` 7.5K（本周周榜在榜、Google 官方 Gemini skills、主题明确），0 删除；`updated=2026-12-21`。
+- Movers TOP3（since Dec 14）：`mattpocock/skills` +7.5K（353.9K）/ `DietrichGebert/ponytail` +5.1K（217.2K）/ `mksglu/context-mode` +4.2K（43.3K）。
+- 分类决策：设计/视觉产出类本周在榜不足 2 条 → 维持现有 6 类，不新建也不删；`claude-seo` 未在榜，不收录。`shanraisshan/claude-code-best-practice`（教程非 skill）、`openai/plugins`（老牌 plugins 复活、边界模糊）、`RinDig/icm-architect`（本周掉榜）按"宁可少加"跳过。
+- 提交前验证：generate-skills-page / generate-sitemap 成功（agent-skills 31 条 6 类、sitemap 30 URLs），`node tests/run-all.js` 全过（JSON-LD 61 块 invalid=0、死链 0）。部署后 check-live、特征串与 IndexNow 结果见本期报告第五节，避免为记录验证结果制造第二次提交。
+
 **2026-12-14：第 10 期周更 —— 新增 2 条并新建 Design 分类，共 30 条 6 类**
 - 数据：28 条现有条目星数逐个按 GitHub API 刷新，新增 `VoltAgent/awesome-design-md` 140.1K 与 `tt-a1i/archify` 109.7K，0 删除；`updated=2026-12-14`。
 - Movers TOP3（since Dec 7）：`DietrichGebert/ponytail` +6.1K（212.1K）/ `mattpocock/skills` +5.1K（346.4K）/ `cloudflare/security-audit-skill` +4.3K（87.1K）。
