@@ -64,7 +64,7 @@ async function retrieve(env, question) {
 
   // Vector path (primary — eval: 12/12)
   if (rag.vectors) {
-    const qv = await embedQuery(env.SILICONFLOW_API_KEY || env.EMBED_API_KEY, question);
+    const qv = await embedQuery(env.EMBED_API_KEY || env.SILICONFLOW_API_KEY, question);
     const scored = chunks
       .map((c, i) => ({ ...c, score: cosine(qv, rag.vectors[i]) }))
       .sort((a, b) => b.score - a.score)
@@ -89,7 +89,7 @@ async function retrieve(env, question) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const embedKey = env.SILICONFLOW_API_KEY || env.EMBED_API_KEY;
+  const embedKey = env.EMBED_API_KEY || env.SILICONFLOW_API_KEY;
   const chatKey = env.DEEPSEEK_API_KEY || env.CHAT_API_KEY;
   if (!embedKey || !chatKey) {
     return json({ error: 'Assistant is not configured yet. Please try again later.' }, 503);
