@@ -89,6 +89,19 @@ async function retrieve(env, question) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
+  // Diagnostic only: reports which env var names are bound, never their values.
+  if (new URL(request.url).searchParams.get('diag') === '1') {
+    return json({
+      version: '2026-12-23-2',
+      keys: {
+        EMBED_API_KEY: !!env.EMBED_API_KEY,
+        SILICONFLOW_API_KEY: !!env.SILICONFLOW_API_KEY,
+        CHAT_API_KEY: !!env.CHAT_API_KEY,
+        DEEPSEEK_API_KEY: !!env.DEEPSEEK_API_KEY,
+      },
+    });
+  }
+
   const embedKey = env.EMBED_API_KEY || env.SILICONFLOW_API_KEY;
   const chatKey = env.DEEPSEEK_API_KEY || env.CHAT_API_KEY;
   if (!embedKey || !chatKey) {
