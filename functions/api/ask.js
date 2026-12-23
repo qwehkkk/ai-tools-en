@@ -108,6 +108,23 @@ export async function onRequestPost(context) {
     });
   }
 
+  // Diagnostic only: probes the embedding API and reports HTTP status/body prefix (never the key).
+  if (new URL(request.url).searchParams.get('diag') === '2') {
+    const key = env.EMBED_API_KEY || env.SILICONFLOW_API_KEY;
+    if (!key) return json({ embedKey: false });
+    try {
+      const r = await fetch(`${EMBED_BASE}/embeddings`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: EMBED_MODEL, input: ['ping'], encoding_format: 'float' }),
+      });
+      const t = await r.text();
+      return json({ status: r.status, bodyPrefix: t.slice(0, 240) });
+    } catch (e) {
+      return json({ fetchError: String(e).slice(0, 200) });
+    }
+  }
+
   const embedKey = env.EMBED_API_KEY || env.SILICONFLOW_API_KEY;
   const chatKey = env.DEEPSEEK_API_KEY || env.CHAT_API_KEY;
   if (!embedKey || !chatKey) {
