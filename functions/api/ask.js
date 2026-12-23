@@ -2,8 +2,8 @@
 // RAG endpoint for the AI Docs Assistant. Keys live in Pages env vars, never in the client.
 //
 // Required env vars (set in Cloudflare Pages -> Settings -> Environment variables):
-//   SILICONFLOW_API_KEY  — SiliconFlow key (query embedding, bge-m3 free tier)
-//   DEEPSEEK_API_KEY     — DeepSeek key (answer generation, ~<0.01 CNY per question)
+//   SILICONFLOW_API_KEY or EMBED_API_KEY — SiliconFlow key (query embedding, bge-m3 free tier)
+//   DEEPSEEK_API_KEY or CHAT_API_KEY     — DeepSeek key (answer generation, ~<0.01 CNY per question)
 //
 // Flow: rate limit -> load static RAG data -> embed question -> cosine top-6 ->
 //       DeepSeek with "answer only from sources, cite [n]" -> JSON response.
@@ -64,7 +64,7 @@ async function retrieve(env, question) {
 
   // Vector path (primary — eval: 12/12)
   if (rag.vectors) {
-    const qv = await embedQuery(env.SILICONFLOW_API_KEY, question);
+    const qv = await embedQuery(env.SILICONFLOW_API_KEY || env.EMBED_API_KEY, question);
     const scored = chunks
       .map((c, i) => ({ ...c, score: cosine(qv, rag.vectors[i]) }))
       .sort((a, b) => b.score - a.score)
@@ -89,7 +89,9 @@ async function retrieve(env, question) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  if (!env.SILICONFLOW_API_KEY || !env.DEEPSEEK_API_KEY) {
+  const embedKey = env.SILICONFLOW_API_KEY || env.EMBED_API_KEY;
+  const chatKey = env.DEEPSEEK_API_KEY || env.CHAT_API_KEY;
+  if (!embedKey || !chatKey) {
     return json({ error: 'Assistant is not configured yet. Please try again later.' }, 503);
   }
 
@@ -127,7 +129,7 @@ export async function onRequestPost(context) {
   try {
     const res = await fetch(`${CHAT_BASE}/chat/completions`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${chatKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: CHAT_MODEL,
         messages: [
