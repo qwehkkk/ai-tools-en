@@ -56,8 +56,8 @@ async function embedQuery(key, question) {
   return data.data[0].embedding;
 }
 
-async function retrieve(env, question) {
-  const asset = await env.ASSETS.fetch(new URL('/assets/assistant-data.json', 'https://x.invalid'));
+async function retrieve(env, question, request) {
+  const asset = await env.ASSETS.fetch(new URL('/assets/assistant-data.json', request.url));
   if (!asset.ok) throw new Error('assistant data missing');
   const rag = await asset.json();
   const chunks = rag.chunks;
@@ -91,14 +91,20 @@ export async function onRequestPost(context) {
 
   // Diagnostic only: reports which env var names are bound, never their values.
   if (new URL(request.url).searchParams.get('diag') === '1') {
+    let assetStatus = 'unknown';
+    try {
+      const a = await env.ASSETS.fetch(new URL('/assets/assistant-data.json', request.url));
+      assetStatus = a.status;
+    } catch (e) { assetStatus = 'ERR:' + String(e).slice(0, 80); }
     return json({
-      version: '2026-12-23-2',
+      version: '2026-12-23-3',
       keys: {
         EMBED_API_KEY: !!env.EMBED_API_KEY,
         SILICONFLOW_API_KEY: !!env.SILICONFLOW_API_KEY,
         CHAT_API_KEY: !!env.CHAT_API_KEY,
         DEEPSEEK_API_KEY: !!env.DEEPSEEK_API_KEY,
       },
+      assetStatus,
     });
   }
 
@@ -126,7 +132,7 @@ export async function onRequestPost(context) {
 
   let sources;
   try {
-    sources = await retrieve(env, question);
+    sources = await retrieve(env, question, request);
   } catch (e) {
     return json({ error: 'Retrieval failed. Please try again later.' }, 502);
   }
