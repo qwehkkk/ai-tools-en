@@ -51,6 +51,7 @@ async function embedQuery(key, question) {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model: EMBED_MODEL, input: [question], encoding_format: 'float' }),
   });
+  if (res.status === 429) return null; // SiliconFlow RPM limit: degrade to keyword retrieval
   if (!res.ok) throw new Error(`embed HTTP ${res.status}`);
   const data = await res.json();
   return data.data[0].embedding;
@@ -62,17 +63,19 @@ async function retrieve(env, question, request) {
   const rag = await asset.json();
   const chunks = rag.chunks;
 
-  // Vector path (primary — eval: 12/12)
+  // Vector path (primary — eval: 12/12); falls back to keywords on 429 or missing vectors
   if (rag.vectors) {
     const qv = await embedQuery(env.EMBED_API_KEY || env.SILICONFLOW_API_KEY, question);
-    const scored = chunks
-      .map((c, i) => ({ ...c, score: cosine(qv, rag.vectors[i]) }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 6);
-    return scored;
+    if (qv) {
+      const scored = chunks
+        .map((c, i) => ({ ...c, score: cosine(qv, rag.vectors[i]) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6);
+      return scored;
+    }
   }
 
-  // Fallback path (no vectors): naive keyword scoring — keeps the assistant useful
+  // Fallback path (no vectors or embed rate-limited): naive keyword scoring — keeps the assistant useful
   const terms = question.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length > 1);
   const scored = chunks
     .map(c => {
