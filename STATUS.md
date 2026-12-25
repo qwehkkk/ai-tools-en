@@ -8,6 +8,12 @@
 
 ## 线上事实
 
+**2026-12-25：第 12 期周更（手动实跑验证自动化全链路）—— 新增 1 条第三方大目录，共 32 条 6 类**
+- 数据：31 条现有条目星数逐个按 GitHub API 刷新（30 条变动，1 条不变）；新增 `sickn33/agentic-awesome-skills` 54.9K（周榜在榜、3,946+ skills + 本地目录发现，放分类 3 Knowledge & Research），0 删除；`updated=2026-12-25`。
+- Movers TOP3（since Dec 21）：`mattpocock/skills` +3.1K（357.0K）/ `VoltAgent/awesome-design-md` +2.5K（145.9K）/ `DietrichGebert/ponytail` +2.2K（219.4K）。
+- 分类决策：设计/视觉产出类本周在榜不足 2 条 → 维持现有 6 类；`claude-seo` 未在榜，不收录；`openai/plugins` 连续两周在榜但边界模糊，继续跳过。
+- 提交前验证：generate-skills-page / generate-sitemap 成功（agent-skills 32 条 6 类、sitemap 30 URLs），`node tests/run-all.js` 全过（31 页、JSON-LD 61 块 invalid=0、死链 0）。部署后 check-live、特征串与 IndexNow 结果见本期报告第五节，避免为记录验证结果制造第二次提交。
+
 **2026-12-21：第 11 期周更 —— 新增 1 条 Google 官方 skills，共 31 条 6 类**
 - 数据：30 条现有条目星数逐个按 GitHub API 刷新；新增 `google-gemini/gemini-skills` 7.5K（本周周榜在榜、Google 官方 Gemini skills、主题明确），0 删除；`updated=2026-12-21`。
 - Movers TOP3（since Dec 14）：`mattpocock/skills` +7.5K（353.9K）/ `DietrichGebert/ponytail` +5.1K（217.2K）/ `mksglu/context-mode` +4.2K（43.3K）。

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "snapshotNote": "Star counts are a snapshot; refresh weekly from GitHub trending before regenerating.",
   "categories": [
     {
@@ -8,7 +8,7 @@
       "entries": [
         {
           "repo": "anthropics/skills",
-          "stars": "210.3K",
+          "stars": "212.0K",
           "desc": "Anthropic's official public repository of Agent Skills &mdash; the source of truth for the skill format and reference implementations.",
           "verdict": "Four straight weeks on trending and now above 200K stars: agent skills are now a first-class, platform-blessed ecosystem.",
           "tags": [
@@ -20,7 +20,7 @@
         },
         {
           "repo": "anthropics/claude-plugins-official",
-          "stars": "50.3K",
+          "stars": "50.6K",
           "desc": "Anthropic's official catalog of high-quality Claude Code plugins.",
           "verdict": "The canonical starting point &mdash; curated, versioned, and growing weekly.",
           "tags": [
@@ -31,7 +31,7 @@
         },
         {
           "repo": "anthropics/knowledge-work-plugins",
-          "stars": "38.5K",
+          "stars": "38.6K",
           "desc": "Open-source plugins for knowledge workers (docs, research, planning) in Claude Cowork.",
           "verdict": "Best pick if your agent work is writing and analysis, not just code.",
           "tags": [
@@ -42,7 +42,7 @@
         },
         {
           "repo": "cursor/plugins",
-          "stars": "26.7K",
+          "stars": "27.6K",
           "desc": "Cursor's plugin specification plus the official plugin set.",
           "verdict": "Defines where the Cursor ecosystem is heading &mdash; worth watching even if you don't use Cursor.",
           "tags": [
@@ -53,7 +53,7 @@
         },
         {
           "repo": "google/elephant-goldfish-model",
-          "stars": "27.8K",
+          "stars": "28.2K",
           "desc": "Google's open-source plugin for designing and reviewing software with agents.",
           "verdict": "Google shipping agent plugins across teams signals the pattern is going platform-wide. Off the weekly chart now, but the stars keep climbing.",
           "tags": [
@@ -65,7 +65,7 @@
         },
         {
           "repo": "android/skills",
-          "stars": "11.1K",
+          "stars": "11.2K",
           "desc": "Google's official Android engineering skills for coding agents.",
           "verdict": "Signals that platform teams now ship agent skills as first-class developer tooling.",
           "tags": [
@@ -76,7 +76,7 @@
         },
         {
           "repo": "google-labs-code/stitch-skills",
-          "stars": "18.6K",
+          "stars": "18.9K",
           "desc": "Google Labs' official Agent Skills library for the Stitch MCP server &mdash; builds to the open Agent Skills standard for Antigravity, Gemini CLI, Claude Code and Cursor.",
           "verdict": "Four straight weeks on trending. The clearest sign yet that Google treats skills as a distribution channel, not a side project &mdash; and it is cross-agent by design.",
           "tags": [
@@ -88,7 +88,7 @@
         },
         {
           "repo": "GoogleChrome/modern-web-guidance-src",
-          "stars": "13.0K",
+          "stars": "13.1K",
           "desc": "Chrome team's source of current web platform best practices, packaged so coding agents stop writing dated frontend code.",
           "verdict": "Four straight weeks on trending. Small star count, unusually specific payoff &mdash; install it if your agent still ships pre-2024 CSS and API patterns.",
           "tags": [
@@ -100,7 +100,7 @@
         },
         {
           "repo": "google-gemini/gemini-skills",
-          "stars": "7.5K",
+          "stars": "8.1K",
           "desc": "Google's official Agent Skills for the Gemini API, SDK and model/agent interactions.",
           "verdict": "Debuted on this week's trending with +2.1K stars. Google's first official skills repo dedicated to Gemini, joining Anthropic, Cursor and Google Labs in the official-catalog set.",
           "tags": [
@@ -118,7 +118,7 @@
       "entries": [
         {
           "repo": "mattpocock/skills",
-          "stars": "353.9K",
+          "stars": "357.0K",
           "desc": "\"Skills for Real Engineers\" &mdash; composable engineering skills straight from a working expert's agent setup.",
           "verdict": "The most-starred skills collection on GitHub. Battle-tested and pragmatic.",
           "tags": [
@@ -129,7 +129,7 @@
         },
         {
           "repo": "addyosmani/agent-skills",
-          "stars": "125.9K",
+          "stars": "126.6K",
           "desc": "Production-grade engineering skills and workflows for AI coding agents.",
           "verdict": "Strong on quality gates and review discipline; pairs well with any coding agent.",
           "tags": [
@@ -140,7 +140,7 @@
         },
         {
           "repo": "DietrichGebert/ponytail",
-          "stars": "217.2K",
+          "stars": "219.4K",
           "desc": "\"Makes your AI agent think like the laziest senior dev in the room\" &mdash; biases the agent toward less code.",
           "verdict": "One idea, executed well. Genuinely reduces over-engineering in agent output.",
           "tags": [
@@ -151,7 +151,7 @@
         },
         {
           "repo": "multica-ai/andrej-karpathy-skills",
-          "stars": "242.2K",
+          "stars": "243.0K",
           "desc": "A single CLAUDE.md distilled from Andrej Karpathy's notes on LLM coding pitfalls &mdash; drops straight into Claude Code, Cursor and Codex.",
           "verdict": "Two straight weeks on trending. One file, one idea, a quarter-million stars &mdash; the purest proof that prompt-as-product works.",
           "tags": [
@@ -162,7 +162,7 @@
         },
         {
           "repo": "cloudflare/security-audit-skill",
-          "stars": "89.2K",
+          "stars": "90.1K",
           "desc": "Multi-phase security audits producing independently verified, machine-readable findings.",
           "verdict": "Vendor-backed and rigorous; the serious option for pre-release security passes.",
           "tags": [
@@ -173,7 +173,7 @@
         },
         {
           "repo": "ayghri/i-have-adhd",
-          "stars": "67.3K",
+          "stars": "67.7K",
           "desc": "Formats agent output to be action-first and readable &mdash; stops agents burying the answer.",
           "verdict": "Silly name, real payoff. One of the highest signal-to-noise improvements you can install.",
           "tags": [
@@ -184,7 +184,7 @@
         },
         {
           "repo": "kajisho5/ffmpeg-skill",
-          "stars": "18.2K",
+          "stars": "18.7K",
           "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server. Cut, captions, reframe, loudness, platform exports &mdash; no cloud, no API keys.",
           "verdict": "Three straight weeks on trending. Turns your coding agent into a full local video post-production bench &mdash; media work is becoming just another agent tool call.",
           "tags": [
@@ -196,7 +196,7 @@
         },
         {
           "repo": "obra/superpowers",
-          "stars": "341.4K",
+          "stars": "343.4K",
           "desc": "An agentic skills framework and software development methodology with a battle-tested set of composable skills.",
           "verdict": "First week on trending at 333.9K stars and +5.6K this week &mdash; the largest community skills framework on GitHub, now part of the mainstream agent-skills stack.",
           "tags": [
@@ -207,7 +207,7 @@
         },
         {
           "repo": "elementalsouls/Claude-BugHunter",
-          "stars": "40.0K",
+          "stars": "40.8K",
           "desc": "A Claude Code skill bundle for bug hunting and red-team work: 85 skills, 16 slash commands and 681 disclosed-report patterns across 24 vulnerability classes.",
           "verdict": "Debuted on weekly trending with +8.0K stars &mdash; the fastest-growing repo on this week's chart; a focused security skill pack with real depth.",
           "tags": [
@@ -224,7 +224,7 @@
       "entries": [
         {
           "repo": "obsidianmd/obsidian-skills",
-          "stars": "59.4K",
+          "stars": "59.9K",
           "desc": "Obsidian&rsquo;s official Agent Skills &mdash; teaches coding agents to work with Obsidian vaults and open formats like Markdown.",
           "verdict": "Second straight week on trending at 55.9K stars. Official vendor skills for the most popular local-first note tool &mdash; more proof that mainstream apps want agents speaking their format.",
           "tags": [
@@ -236,7 +236,7 @@
         },
         {
           "repo": "jakubkrehel/skills",
-          "stars": "14.4K",
+          "stars": "14.6K",
           "desc": "A collection of agent skills focused on building great interfaces &mdash; UI craft, layout and interaction quality.",
           "verdict": "Two straight weeks on trending. Small but sharp &mdash; the go-to pack when your agent's frontend output looks generic.",
           "tags": [
@@ -248,7 +248,7 @@
         },
         {
           "repo": "mvanhorn/last30days-skill",
-          "stars": "86.2K",
+          "stars": "87.4K",
           "desc": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket and the web &mdash; then synthesizes a grounded summary.",
           "verdict": "Three straight weeks on trending at 79.6K and still climbing fast &mdash; research-as-a-skill has become a category of its own.",
           "tags": [
@@ -260,7 +260,7 @@
         },
         {
           "repo": "Graphify-Labs/graphify",
-          "stars": "163.2K",
+          "stars": "164.7K",
           "desc": "Turns codebases, docs, SQL schemas and PDFs into a queryable knowledge graph &mdash; local AST parsing, no vector store.",
           "verdict": "A different bet on codebase context: deterministic graph instead of embeddings. Works with Claude Code, Cursor, Codex and Gemini CLI.",
           "tags": [
@@ -271,7 +271,7 @@
         },
         {
           "repo": "K-Dense-AI/scientific-agent-skills",
-          "stars": "61.1K",
+          "stars": "61.7K",
           "desc": "177 validated skills plus 100+ scientific databases &mdash; \"turn any agent into an AI scientist\".",
           "verdict": "Proof that deep vertical skill packs work. The template for other domains to copy.",
           "tags": [
@@ -282,7 +282,7 @@
         },
         {
           "repo": "HKUDS/CLI-Anything",
-          "stars": "75.0K",
+          "stars": "75.8K",
           "desc": "\"Make all software agent-native\" &mdash; exposes arbitrary CLI tools through an agent hub.",
           "verdict": "Broad reach; ideal once your agent routine goes beyond coding tasks.",
           "tags": [
@@ -290,6 +290,17 @@
             "Hub"
           ],
           "installs": "54.4K"
+        },
+        {
+          "repo": "sickn33/agentic-awesome-skills",
+          "stars": "54.9K",
+          "desc": "3,946+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI, with AAS Core adding local catalog discovery, agent-owned selection and plan preview.",
+          "verdict": "The first large third-party skill catalog to hit weekly trending with local discovery built in &mdash; evidence that curation and findability are becoming their own layer, not just a side effect of official lists.",
+          "tags": [
+            "Catalog",
+            "CLI",
+            "MCP"
+          ]
         }
       ]
     },
@@ -299,7 +310,7 @@
       "entries": [
         {
           "repo": "thedotmack/claude-mem",
-          "stars": "123.6K",
+          "stars": "124.1K",
           "desc": "Persistent context across sessions &mdash; captures, compresses and re-injects what your agent did.",
           "verdict": "The most compatible memory layer: Claude Code, Codex, Gemini, Copilot, OpenCode and more.",
           "tags": [
@@ -310,7 +321,7 @@
         },
         {
           "repo": "akitaonrails/ai-memory",
-          "stars": "17.2K",
+          "stars": "17.3K",
           "desc": "Long-term memory for coding agent CLIs, with handoff between different vendors' agents.",
           "verdict": "The cross-vendor handoff angle is unique &mdash; useful if you switch agents mid-project.",
           "tags": [
@@ -322,7 +333,7 @@
         },
         {
           "repo": "mksglu/context-mode",
-          "stars": "43.3K",
+          "stars": "44.4K",
           "desc": "Context-window optimization: sandboxes tool outputs, cutting context consumption by up to 98%.",
           "verdict": "Directly attacks the token bill. High impact on long agent sessions.",
           "tags": [
@@ -356,7 +367,7 @@
       "entries": [
         {
           "repo": "cathrynlavery/diagram-design",
-          "stars": "83.2K",
+          "stars": "83.9K",
           "desc": "Editorial-quality diagram generation: 54 diagram types as self-contained HTML + SVG.",
           "verdict": "Fixes the \"Mermaid slop\" problem. Great for architecture docs and blog figures.",
           "tags": [
@@ -367,7 +378,7 @@
         },
         {
           "repo": "VoltAgent/awesome-design-md",
-          "stars": "143.4K",
+          "stars": "145.9K",
           "desc": "A collection of DESIGN.md files analyzed from popular brand design systems. Drop one into a project so coding agents generate a matching UI.",
           "verdict": "Second straight week on trending at 140.1K stars. Turns brand design systems into agent-consumable assets — a practical bridge between design consistency and generated UI.",
           "tags": [
@@ -378,7 +389,7 @@
         },
         {
           "repo": "tt-a1i/archify",
-          "stars": "112.8K",
+          "stars": "113.9K",
           "desc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
           "verdict": "Debuted on weekly trending with +5.3K stars. A focused output-quality skill that turns plans and codebases into diagrams, one-page answers, story videos and PR walkthroughs.",
           "tags": [
